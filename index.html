@@ -3,212 +3,432 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bauble — Learn facts, earn screen time</title>
-  <meta name="description" content="Bauble blocks your distracting apps on rules you set. Learn a fact, answer one question, earn your screen time. Includes a 401-card MCAT Psych/Soc pack and Anki deck import.">
-  <meta property="og:title" content="Bauble — Learn facts, earn screen time">
-  <meta property="og:description" content="Block distracting apps. Learn a fact, answer a question, earn your screen time. A pocketful of small treasures, now on the App Store for iPhone and Mac.">
+  <title>Bauble — Trade the scroll for the stars</title>
+  <meta name="description" content="Bauble blocks your distracting apps on rules you set. Fly a focus session, answer a question about a short fact, earn coins — and every session you finish puts a new moon in your night sky. Includes a 401-card MCAT Psych/Soc pack and Anki deck import.">
+  <meta property="og:title" content="Bauble — Trade the scroll for the stars">
+  <meta property="og:description" content="Block distracting apps. Focus, learn, earn your screen time — and grow a night sky of moons and stars, one finished session at a time. On the App Store for iPhone and Mac.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#1E1C1A">
+  <meta property="og:image" content="assets/app-icon-1024.png">
+  <meta name="theme-color" content="#070C22">
   <link rel="icon" type="image/png" href="assets/app-icon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/sky/bubble-full-moon.svg">
+  <link rel="stylesheet" href="assets/vendor/lenis.css">
   <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    // Hide the hero's parts until the intro plays — but only while the
+    // script that plays it is on its way. If it never arrives, show them.
+    document.documentElement.classList.add('js', 'intro');
+    setTimeout(function () { document.documentElement.classList.remove('intro'); }, 2600);
+  </script>
+  <style>.intro [data-intro] { opacity: 0; }</style>
 </head>
 <body>
 
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <div class="sky-wash" aria-hidden="true"></div>
+  <canvas class="sky-canvas" id="sky" aria-hidden="true"></canvas>
+
   <!-- ============ NAV ============ -->
-  <nav class="site-nav">
+  <nav class="site-nav" id="nav" aria-label="Main">
     <div class="container">
-      <a class="brand" href="#top">
-        <img src="assets/panda-mark.png" alt="">
-        <span>Bauble</span>
-      </a>
-      <div class="nav-links">
-        <a href="#how">How it works</a>
-        <a href="#features">Features</a>
-        <a href="#mcat">MCAT</a>
-        <a href="#anki">Anki</a>
-        <a href="#packs">Packs</a>
-        <a href="#faq">FAQ</a>
+      <div class="nav-shell">
+        <a class="brand" href="#top">
+          <img src="assets/moon-mark.png" alt="">
+          <span>Bauble</span>
+        </a>
+        <div class="nav-links">
+          <a href="#how">How it works</a>
+          <a href="#sky-section">The sky</a>
+          <a href="#features">Features</a>
+          <a href="#mcat">MCAT</a>
+          <a href="#packs">Packs</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <a class="pill magnetic" href="https://apps.apple.com/us/app/bauble-screentime-flashcards/id6789819513">Get the app</a>
       </div>
-      <a class="pill" href="https://apps.apple.com/us/app/bauble-screentime-flashcards/id6789819513">Get the app</a>
     </div>
   </nav>
 
+  <div class="page">
   <main id="main" tabindex="-1">
 
   <!-- ============ HERO ============ -->
-  <header class="hero grain" id="top">
+  <header class="hero" id="top">
     <div class="container">
-      <div>
-        <span class="eyebrow">A pocketful of small treasures</span>
-        <h1>Learn a fact, <em>earn your time.</em></h1>
-        <p class="lede">Bauble blocks your distracting apps on rules you set. To get back in early, read one short, genuinely interesting fact and answer a single question about it. Get it right — the fact joins your collection, and your apps unlock for the minutes you chose.</p>
-        <div class="hero-ctas">
-          <a class="btn-badge" href="https://apps.apple.com/us/app/bauble-screentime-flashcards/id6789819513">
-            <img src="assets/app-store-badge.svg" alt="Download Bauble on the App Store" width="120" height="40">
+      <div class="hero-copy">
+        <span class="eyebrow" data-intro>Now in orbit &middot; iPhone &amp; Mac</span>
+        <h1 id="heroTitle">Trade the scroll for <em class="grad-text">the stars.</em></h1>
+        <p class="lede" data-intro>Bauble blocks your distracting apps on rules you set. Fly a focus session, answer one question about a genuinely interesting fact, and earn your screen time back in coins. <strong>Every session you finish puts a new moon in your night sky.</strong></p>
+        <div class="hero-ctas" data-intro>
+          <a class="btn-badge magnetic" href="https://apps.apple.com/us/app/bauble-screentime-flashcards/id6789819513">
+            <img src="assets/app-store-badge.svg" alt="Download Bauble on the App Store" width="156" height="52">
           </a>
-          <a class="btn-ghost" href="#how">See how it works</a>
+          <a class="btn-ghost" href="#how">See how it works <span class="arrow" aria-hidden="true">&darr;</span></a>
         </div>
-        <p class="hero-footnote">iPhone &amp; Mac &middot; Offline-first &middot; No ads, no analytics</p>
+        <p class="hero-footnote" data-intro>
+          <span>3-day free trial</span><span>Offline-first</span><span>No ads</span>
+        </p>
       </div>
 
-      <!-- signature fact-card flip -->
-      <div class="card-scene" role="group" aria-label="Animated example of a Bauble fact card being collected">
-        <div class="card-flip" id="cardFlip">
-          <div class="card-face card-front">
-            <div class="card-meta">
-              <span class="tag">Fact #214</span>
-              <span class="tag"><span class="dot"><svg class="leaf" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.2c-7.4-.6-12 1.6-14.5 5-2.4 3.3-2.1 7.3-.3 9.9l-2.2 2.3 1.4 1.4 2.2-2.3c2.7 1.7 6.7 1.8 9.8-.7 3.5-2.8 5.5-7.8 3.6-15.6zM8 17.5c-1-1.8-1-4.4.7-6.7 1.8-2.5 5.1-4.3 10.3-4.4-1 4.6-2.8 7.6-5.1 9.1-2.1 1.4-4.4 1.5-5.9 2z"/></svg></span> Fun Facts</span>
-            </div>
-            <p class="card-title">Honey Never Spoils</p>
-            <p class="fact-body">Archaeologists have opened Egyptian tombs and found pots of honey over 3,000 years old — still perfectly edible. Honey's low moisture and high acidity make it a place where almost nothing can grow.</p>
-            <div class="card-rule"></div>
-            <p class="question">Why can honey last for millennia without spoiling?</p>
-            <div class="choice" id="correctChoice">Low moisture and acidity stop microbes from growing</div>
-            <div class="choice">Bees add a natural preservative wax</div>
-            <div class="choice">It slowly ferments into a stable syrup</div>
-          </div>
-          <div class="card-face card-back">
-            <div class="stamp">Collected</div>
-            <span class="stamp-no">Fact #214 &middot; Fun Facts</span>
-            <span class="back-unlock">+15 minutes unlocked</span>
-          </div>
+      <div class="orbit-stage" id="orbitStage" data-intro aria-hidden="true">
+        <div class="halo"></div>
+        <div class="orbit o1"></div>
+        <div class="orbit o2"></div>
+        <div class="orbiter" style="--dur:46s; --delay:-6s; --r:min(280px, 46vw); --size:62px"><img src="assets/thumbs/09-gold-star.png" alt=""></div>
+        <div class="orbiter" style="--dur:46s; --delay:-29s; --r:min(280px, 46vw); --size:76px"><img src="assets/thumbs/05-ringed-moon.png" alt=""></div>
+        <div class="orbiter" style="--dur:30s; --delay:-12s; --r:min(218px, 36vw); --size:50px"><img src="assets/thumbs/08-lavender-moon.png" alt=""></div>
+        <div class="orbiter" style="--dur:30s; --delay:-26s; --r:min(218px, 36vw); --size:56px"><img src="assets/thumbs/25-spiral-galaxy.png" alt=""></div>
+        <div class="companion" id="companion">
+          <img src="assets/sky/bubble-full-moon.svg" alt="" width="400" height="400" fetchpriority="high">
         </div>
       </div>
     </div>
+    <a class="hero-scroll" href="#how" aria-label="Scroll to how it works"><span aria-hidden="true">Lift off</span><i aria-hidden="true"></i></a>
   </header>
 
-  <!-- ============ HOW IT WORKS ============ -->
-  <section id="how">
-    <div class="container">
-      <div class="section-head reveal">
+  <!-- ============ THE THIRTY ============ -->
+  <div class="belt" aria-label="The thirty moons, stars and deep-sky pieces you can collect">
+    <div class="belt-track" id="beltTrack">
+      <div class="belt-item"><img src="assets/thumbs/01-full-moon.png" alt="" loading="lazy">Full Moon</div>
+      <div class="belt-item"><img src="assets/thumbs/02-golden-crescent.png" alt="" loading="lazy">Golden Crescent</div>
+      <div class="belt-item"><img src="assets/thumbs/03-half-moon.png" alt="" loading="lazy">Half Moon</div>
+      <div class="belt-item"><img src="assets/thumbs/04-harvest-moon.png" alt="" loading="lazy">Harvest Moon</div>
+      <div class="belt-item"><img src="assets/thumbs/05-ringed-moon.png" alt="" loading="lazy">Ringed Moon</div>
+      <div class="belt-item"><img src="assets/thumbs/06-ice-moon.png" alt="" loading="lazy">Ice Moon</div>
+      <div class="belt-item"><img src="assets/thumbs/07-eclipse.png" alt="" loading="lazy">Eclipse</div>
+      <div class="belt-item"><img src="assets/thumbs/08-lavender-moon.png" alt="" loading="lazy">Lavender Moon</div>
+      <div class="belt-item"><img src="assets/thumbs/09-gold-star.png" alt="" loading="lazy">Gold Star</div>
+      <div class="belt-item"><img src="assets/thumbs/10-puffy-star.png" alt="" loading="lazy">Puffy Star</div>
+      <div class="belt-item"><img src="assets/thumbs/11-north-star.png" alt="" loading="lazy">North Star</div>
+      <div class="belt-item"><img src="assets/thumbs/12-shooting-star.png" alt="" loading="lazy">Shooting Star</div>
+      <div class="belt-item"><img src="assets/thumbs/13-compass-star.png" alt="" loading="lazy">Compass Star</div>
+      <div class="belt-item"><img src="assets/thumbs/14-sun-star.png" alt="" loading="lazy">Sun Star</div>
+      <div class="belt-item"><img src="assets/thumbs/15-binary-stars.png" alt="" loading="lazy">Binary Stars</div>
+      <div class="belt-item"><img src="assets/thumbs/16-crystal-star.png" alt="" loading="lazy">Crystal Star</div>
+      <div class="belt-item"><img src="assets/thumbs/17-nova-star.png" alt="" loading="lazy">Nova Star</div>
+      <div class="belt-item"><img src="assets/thumbs/18-cheese-moon.png" alt="" loading="lazy">Cheese Moon</div>
+      <div class="belt-item"><img src="assets/thumbs/19-lava-moon.png" alt="" loading="lazy">Lava Moon</div>
+      <div class="belt-item"><img src="assets/thumbs/20-ocean-moon.png" alt="" loading="lazy">Ocean Moon</div>
+      <div class="belt-item"><img src="assets/thumbs/21-comet.png" alt="" loading="lazy">Comet</div>
+      <div class="belt-item"><img src="assets/thumbs/22-belt-moon.png" alt="" loading="lazy">Belt Moon</div>
+      <div class="belt-item"><img src="assets/thumbs/23-pulsar.png" alt="" loading="lazy">Pulsar</div>
+      <div class="belt-item"><img src="assets/thumbs/24-constellation.png" alt="" loading="lazy">Constellation</div>
+      <div class="belt-item"><img src="assets/thumbs/25-spiral-galaxy.png" alt="" loading="lazy">Spiral Galaxy</div>
+      <div class="belt-item"><img src="assets/thumbs/26-black-hole.png" alt="" loading="lazy">Black Hole</div>
+      <div class="belt-item"><img src="assets/thumbs/27-opal-star.png" alt="" loading="lazy">Opal Star</div>
+      <div class="belt-item"><img src="assets/thumbs/28-phase-moon.png" alt="" loading="lazy">Phase Moon</div>
+      <div class="belt-item"><img src="assets/thumbs/29-star-carousel.png" alt="" loading="lazy">Star Carousel</div>
+      <div class="belt-item"><img src="assets/thumbs/30-atom-star.png" alt="" loading="lazy">Atom Star</div>
+    </div>
+  </div>
+
+  <!-- ============ THE LOOP ============ -->
+  <section class="loop" id="how">
+    <div class="container" style="display:block">
+      <div class="section-head" data-reveal>
         <span class="eyebrow">The loop</span>
-        <h2>Screen time you have to earn — and actually enjoy earning.</h2>
-        <p>No willpower required, no guilt-trip graphs. Just one good question between you and the scroll — the more you learn, the more time you earn.</p>
+        <h2 class="split-words">Screen time you earn — on a <em>flight path</em> you'll actually enjoy.</h2>
+        <p>No willpower required, no guilt-trip graphs. Four beats, and the more you focus and learn, the bigger your sky gets.</p>
       </div>
-      <div class="steps">
-        <div class="step-card reveal" style="--d:0s">
-          <span class="step-no"><svg class="paw" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="7.1" cy="7.6" rx="2.5" ry="3.1"/><ellipse cx="13.1" cy="5.6" rx="2.4" ry="3.2"/><ellipse cx="18.6" cy="8.6" rx="2.3" ry="2.9"/><ellipse cx="21.1" cy="14.4" rx="2.1" ry="2.5"/><path d="M12.9 11.3c3 0 6.2 2.6 6.2 5.6 0 2.4-2 3.9-4.4 3.9-1.3 0-2.2-.5-3.4-.5s-2.1.6-3.4.6c-2.4 0-4.3-1.5-4.3-3.9 0-3.1 3.2-5.7 6.2-5.7z"/></svg>No. 1</span>
-          <h3>Set your rules</h3>
-          <p>Each rule blocks its own set of apps — even websites in Safari — on its own days and hours. Start from a template like Work Time, Sleep Assistant, or Doomscroll Detox, or build your own. Built on Apple's Screen Time frameworks, with a pause switch for days off.</p>
+    </div>
+    <div class="container">
+      <div class="loop-device-col">
+        <div class="loop-sticky">
+          <div class="device" id="device" data-scene="1" role="img" aria-label="Bauble on an iPhone, changing with each step: the shield, a focus flight, a fact card being collected, and a new moon arriving in the night sky.">
+            <div class="device-screen">
+              <div class="device-island"></div>
+              <div class="device-status"><span>9:41</span><span>&#9679;&#9679;&#9679;</span></div>
+
+              <!-- 1 · the shield -->
+              <div class="scene scene-1">
+                <div class="shield-blur"></div>
+                <span class="shield-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+                <div class="shield-card">
+                  <img src="assets/moon-mark.png" alt="">
+                  <h4>Shielded.</h4>
+                  <p>Not a minute banked. There's a fact in Bauble with your name on it.</p>
+                </div>
+                <div class="shield-btn">Close</div>
+              </div>
+
+              <!-- 2 · the flight -->
+              <div class="scene scene-2">
+                <canvas id="warp"></canvas>
+                <img class="flight-bubble" src="assets/sky/bubble-full-moon.svg" alt="">
+                <div class="flight-hud">
+                  <span class="tag">Focus &middot; Deep work</span>
+                  <div class="flight-clock" id="flightClock">24:59</div>
+                </div>
+                <p class="flight-where" id="flightWhere">Past the Belt Moon, holding course.</p>
+                <span class="flight-coins"><i class="coin"></i><span id="flightCoins">+0</span> coins</span>
+                <span class="flight-end">End early</span>
+              </div>
+
+              <!-- 3 · the fact card -->
+              <div class="scene scene-3">
+                <div class="card-scene">
+                  <div class="card-flip" id="cardFlip">
+                    <div class="card-face card-front">
+                      <div class="card-meta">
+                        <span class="tag">Fact #214</span>
+                        <span class="tag">Fun Facts</span>
+                      </div>
+                      <p class="card-title">Honey Never Spoils</p>
+                      <p class="fact-body">Archaeologists have opened Egyptian tombs and found pots of honey over 3,000 years old — still perfectly edible. Its low moisture and high acidity leave almost nothing able to grow.</p>
+                      <div class="card-rule"></div>
+                      <p class="question">Why can honey last for millennia?</p>
+                      <div class="choice" id="correctChoice">Low moisture and acidity stop microbes</div>
+                      <div class="choice">Bees add a preservative wax</div>
+                      <div class="choice">It ferments into a stable syrup</div>
+                    </div>
+                    <div class="card-face card-back">
+                      <div class="stamp">Collected</div>
+                      <span class="stamp-no tag">Fact #214 &middot; Fun Facts</span>
+                      <span class="back-unlock"><i class="coin"></i>+5 coins</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4 · the sky -->
+              <div class="scene scene-4">
+                <div class="mini-sky">
+                  <img class="bob" src="assets/thumbs/09-gold-star.png" alt="" style="left:12%;top:20%;width:58px;animation-delay:-1s">
+                  <img class="bob" src="assets/thumbs/05-ringed-moon.png" alt="" style="left:64%;top:16%;width:74px;animation-delay:-3s">
+                  <img class="bob" src="assets/thumbs/25-spiral-galaxy.png" alt="" style="left:8%;top:52%;width:70px;animation-delay:-2s">
+                  <img class="bob" src="assets/thumbs/14-sun-star.png" alt="" style="left:70%;top:52%;width:60px;animation-delay:-4s">
+                  <img class="bob" src="assets/thumbs/24-constellation.png" alt="" style="left:38%;top:62%;width:56px;animation-delay:-2.5s">
+                </div>
+                <span class="new-banner tag">New in your sky</span>
+                <div class="arrival">
+                  <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="60" transform="rotate(-90 70 70)"/></svg>
+                  <img src="assets/thumbs/01-full-moon.png" alt="">
+                </div>
+                <div class="observatory"><div class="beam"></div><div class="ground"></div><div class="dome"></div></div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="step-card reveal" style="--d:0.12s">
-          <span class="step-no"><svg class="paw" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="7.1" cy="7.6" rx="2.5" ry="3.1"/><ellipse cx="13.1" cy="5.6" rx="2.4" ry="3.2"/><ellipse cx="18.6" cy="8.6" rx="2.3" ry="2.9"/><ellipse cx="21.1" cy="14.4" rx="2.1" ry="2.5"/><path d="M12.9 11.3c3 0 6.2 2.6 6.2 5.6 0 2.4-2 3.9-4.4 3.9-1.3 0-2.2-.5-3.4-.5s-2.1.6-3.4.6c-2.4 0-4.3-1.5-4.3-3.9 0-3.1 3.2-5.7 6.2-5.7z"/></svg>No. 2</span>
-          <h3>Draw a card</h3>
-          <p>Try a blocked app and the shield turns you away with a quirky note instead of the feed. Open Bauble and the panda is already holding one out — a short, genuinely interesting fact, a couple of sentences on something a little obscure.</p>
-        </div>
-        <div class="step-card reveal" style="--d:0.24s">
-          <span class="step-no"><svg class="paw" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="7.1" cy="7.6" rx="2.5" ry="3.1"/><ellipse cx="13.1" cy="5.6" rx="2.4" ry="3.2"/><ellipse cx="18.6" cy="8.6" rx="2.3" ry="2.9"/><ellipse cx="21.1" cy="14.4" rx="2.1" ry="2.5"/><path d="M12.9 11.3c3 0 6.2 2.6 6.2 5.6 0 2.4-2 3.9-4.4 3.9-1.3 0-2.2-.5-3.4-.5s-2.1.6-3.4.6c-2.4 0-4.3-1.5-4.3-3.9 0-3.1 3.2-5.7 6.2-5.7z"/></svg>No. 3</span>
-          <h3>Answer to unlock</h3>
-          <p>One question checks you actually read it. Get it right: the card is stamped into your collection and your apps unlock for the minutes you set per answer. Get it wrong: see why, then draw a fresh card.</p>
-        </div>
+      </div>
+
+      <div class="loop-steps">
+        <article class="loop-step" data-step="1">
+          <span class="step-no"><img src="assets/icons/apps.png" alt="">01 &middot; Set your rules</span>
+          <h3>Shield the apps that steal your evenings.</h3>
+          <p>Each rule blocks its own set of apps — even websites in Safari — on its own days and hours. Start from a template like Work Time, Sleep Assistant or Doomscroll Detox, or build your own.</p>
+          <p>Try a blocked app and the shield turns you away with a quirky note instead of the feed.</p>
+          <div class="tags"><span class="chip">Apple Screen Time</span><span class="chip">Per-rule schedules</span><span class="chip">Pause for days off</span></div>
+        </article>
+        <article class="loop-step" data-step="2">
+          <span class="step-no"><img src="assets/icons/home.png" alt="">02 &middot; Fly a focus session</span>
+          <h3>Hit Start Focus, and fly.</h3>
+          <p>Pick a planet from the glass bubble on Home, dial the clock, and go. The bubble swells over the screen, the stars stretch, and you fly toward it until the timer runs out.</p>
+          <p>Every minute in flight pays a coin.</p>
+          <div class="tags"><span class="chip gold">1 coin / minute</span><span class="chip">Blocks while you fly</span></div>
+        </article>
+        <article class="loop-step" data-step="3">
+          <span class="step-no"><img src="assets/icons/study.png" alt="">03 &middot; Learn to earn</span>
+          <h3>One good question between you and the scroll.</h3>
+          <p>Read a short, genuinely interesting fact and answer one question about it. Get it right and the card is stamped into your collection — and pays coins. Get it wrong: see why, then draw a fresh card.</p>
+          <p>Coins buy screen time, a minute at a time, at the rate your difficulty sets.</p>
+          <div class="tags"><span class="chip gold">+5 coins a right answer</span><span class="chip">No timer on reading</span></div>
+        </article>
+        <article class="loop-step" data-step="4">
+          <span class="step-no"><img src="assets/icons/sky.png" alt="">04 &middot; Grow your sky</span>
+          <h3>Finish the flight, and a moon finds its place.</h3>
+          <p>When a session runs its full length, the planet you flew toward arrives in your night sky — the telescope charts a gold ring and it settles in. Two sessions with the same moon are two moons.</p>
+          <p>End early and you still keep the coins, but you leave a lump of space rubble instead.</p>
+          <div class="tags"><span class="chip gold">A moon per session</span><span class="chip ember">Rubble if you bail</span></div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ============ FEATURES ============ -->
-  <section class="features" id="features">
+  <!-- ============ THE NIGHT SKY ============ -->
+  <section class="sky-section" id="sky-section">
     <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">In the collection</span>
-        <h2>Everything a well-kept collection needs.</h2>
+      <div class="section-head center" data-reveal>
+        <span class="eyebrow">The night sky</span>
+        <h2 class="split-words">A collection you <em>grow</em>, not one you scroll.</h2>
+        <p>Thirty moons, stars and deep-sky wonders. Every copy hangs where it landed, so your sky is yours alone — and it's the same sky every time you look. Hover one.</p>
       </div>
-      <div class="feature-grid">
-        <div class="feature reveal" style="--d:0s">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-          <h3>Blocking rules</h3>
-          <p>Rules for every rhythm — each with its own apps, sites, days, and hours, powered by Apple's Family Controls. Outside your windows, your apps are simply yours.</p>
-        </div>
-        <div class="feature reveal" style="--d:0.06s">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5C10.5 4 8.2 3.5 5.5 3.5v14c2.7 0 5 .5 6.5 2 1.5-1.5 3.8-2 6.5-2v-14c-2.7 0-5 .5-6.5 2z"/><path d="M12 5.5v14"/></svg></div>
-          <h3>Fact-quiz unlock</h3>
-          <p>Read a short fact, answer one question, earn the minutes you chose per correct answer. Wrong answers show the explanation — then a new card.</p>
-        </div>
-        <div class="feature reveal" style="--d:0.12s">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="5" rx="1.2"/><path d="M5 9v9.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M10 13h4"/></svg></div>
-          <h3>Fact collection</h3>
-          <p>Every fact you collect becomes a numbered card, filed into category packs. A collection that's genuinely nice to browse.</p>
-        </div>
-        <div class="feature reveal" style="--d:0.18s">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M5 15l4-5 3.5 3L18 6"/><circle cx="18" cy="6" r="1.3" fill="currentColor" stroke="none"/></svg></div>
-          <h3>Dashboard &amp; streaks</h3>
-          <p>Facts learned, day streak, accuracy — your week at a glance. Quiet stats — no confetti, no shame spirals.</p>
-        </div>
-        <div class="feature reveal" style="--d:0s">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1-6.36 2.64"/><path d="M12 12V7"/></svg></div>
-          <h3>Focus timer dial</h3>
-          <p>Trace the ring to dial a session. A focus session blocks every enabled rule's apps at once, until the timer runs out.</p>
-        </div>
-        <div class="feature reveal" style="--d:0.06s">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3-2 4.5-2 7a4.5 4.5 0 0 0 9 .5c1.8 1.5 2.5 3.4 2.5 5A7.5 7.5 0 0 1 6.5 17c0-4 3.5-5.5 5.5-14z" transform="translate(-1.5 1)"/></svg></div>
-          <h3>Hard mode</h3>
-          <p>For the truly committed: flip it on and a focus session stays locked until the timer ends — collecting facts won't earn a break.</p>
-        </div>
-        <div class="feature reveal" style="--d:0.12s">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5L3 11l1.5-1.5L11 10l4-4.5c.6-.6 1.6-.6 2.1 0 .6.6.6 1.5 0 2.1L12.5 12l.5 6.5L11.5 20l-2.5-7.5"/></svg></div>
+    </div>
+    <div class="sky-field" id="skyField">
+      <svg class="constellation" id="constellation" aria-hidden="true"></svg>
+      <!-- data-anim: the animated piece, swapped in on screens that can carry it -->
+      <button class="piece" type="button" style="left:12%;top:24%;--s:118px;--bob:7s" data-anim="assets/sky/05-ringed-moon.svg"><span class="pf"><img src="assets/thumbs/05-ringed-moon.png" alt="" loading="lazy"></span><span class="label">Ringed Moon<small>Moon</small></span></button>
+      <button class="piece" type="button" style="left:29%;top:58%;--s:92px;--bob:6s;--bobd:-2s" data-anim="assets/sky/09-gold-star.svg"><span class="pf"><img src="assets/thumbs/09-gold-star.png" alt="" loading="lazy"></span><span class="label">Gold Star<small>Star</small></span></button>
+      <button class="piece" type="button" style="left:44%;top:22%;--s:150px;--bob:8s;--bobd:-1s" data-anim="assets/sky/20-ocean-moon.svg"><span class="pf"><img src="assets/thumbs/20-ocean-moon.png" alt="" loading="lazy"></span><span class="label">Ocean Moon<small>Moon &middot; the Earth</small></span></button>
+      <button class="piece" type="button" style="left:60%;top:62%;--s:126px;--bob:7.5s;--bobd:-4s" data-anim="assets/sky/25-spiral-galaxy.svg"><span class="pf"><img src="assets/thumbs/25-spiral-galaxy.png" alt="" loading="lazy"></span><span class="label">Spiral Galaxy<small>Deep sky</small></span></button>
+      <button class="piece" type="button" style="left:74%;top:26%;--s:104px;--bob:6.5s;--bobd:-3s" data-anim="assets/sky/14-sun-star.svg"><span class="pf"><img src="assets/thumbs/14-sun-star.png" alt="" loading="lazy"></span><span class="label">Sun Star<small>Star</small></span></button>
+      <button class="piece" type="button" style="left:89%;top:54%;--s:110px;--bob:8.5s;--bobd:-5s" data-anim="assets/sky/26-black-hole.svg"><span class="pf"><img src="assets/thumbs/26-black-hole.png" alt="" loading="lazy"></span><span class="label">Black Hole<small>Deep sky</small></span></button>
+      <button class="piece" type="button" style="left:6%;top:70%;--s:70px;--bob:6s;--bobd:-1.5s"><span class="pf"><img src="assets/thumbs/08-lavender-moon.png" alt="" loading="lazy"></span><span class="label">Lavender Moon<small>Moon</small></span></button>
+      <button class="piece" type="button" style="left:36%;top:84%;--s:64px;--bob:5.5s;--bobd:-2.5s"><span class="pf"><img src="assets/thumbs/21-comet.png" alt="" loading="lazy"></span><span class="label">Comet<small>Deep sky</small></span></button>
+      <button class="piece" type="button" style="left:23%;top:12%;--s:58px;--bob:6.2s;--bobd:-3.4s"><span class="pf"><img src="assets/thumbs/11-north-star.png" alt="" loading="lazy"></span><span class="label">North Star<small>Star</small></span></button>
+      <button class="piece" type="button" style="left:56%;top:40%;--s:62px;--bob:5.8s;--bobd:-0.6s"><span class="pf"><img src="assets/thumbs/30-atom-star.png" alt="" loading="lazy"></span><span class="label">Atom Star<small>Star</small></span></button>
+      <button class="piece" type="button" style="left:84%;top:84%;--s:66px;--bob:6.8s;--bobd:-2.2s"><span class="pf"><img src="assets/thumbs/29-star-carousel.png" alt="" loading="lazy"></span><span class="label">Star Carousel<small>Star</small></span></button>
+      <button class="piece" type="button" style="left:94%;top:16%;--s:60px;--bob:7.2s;--bobd:-4.2s"><span class="pf"><img src="assets/thumbs/17-nova-star.png" alt="" loading="lazy"></span><span class="label">Nova Star<small>Star</small></span></button>
+      <button class="piece rubble" type="button" style="left:70%;top:86%;--s:54px;--bob:9s;--bobd:-1s"><span class="pf"><img src="assets/sky/rubble-1.png" alt="" loading="lazy"></span><span class="label">Space rubble<small>A session ended early &middot; 10 coins to clear</small></span></button>
+    </div>
+    <div class="sky-observatory" aria-hidden="true"><div class="beam"></div><div class="hill"></div><div class="dome"></div></div>
+    <div class="sky-stats">
+      <div><strong data-count="30">30</strong><span>Pieces to find</span></div>
+      <div><strong data-count="144">144</strong><span>Places in a full sky</span></div>
+      <div><strong data-count="3">3</strong><span>Tiers for long flights</span></div>
+      <div><strong data-count="1">1</strong><span>Moon per finished session</span></div>
+    </div>
+  </section>
+
+  <!-- ============ EVERYTHING ABOARD ============ -->
+  <section class="bento-section" id="features">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Everything aboard</span>
+        <h2 class="split-words">One currency. <em>Many ways</em> to earn it.</h2>
+        <p>Coins are the layer between earning and spending, so studying ahead of time always pays. No cap, no decay — they wait until you want them.</p>
+      </div>
+
+      <div class="bento">
+        <article class="spot cell c-coins" data-reveal>
+          <div class="coin-rain" id="coinRain" aria-hidden="true"></div>
+          <img class="ic" src="assets/icons/collection.png" alt="">
+          <span class="tag">The coin ledger</span>
+          <h3>Earn it by focusing and learning. Spend it on minutes — or on the sky.</h3>
+          <p>A right answer, a finished flashcard session and every minute of focus all pay into one balance. Spend it on screen time, a minute at a time, or on new pieces from the shop.</p>
+          <div class="ledger">
+            <div class="ledger-col">
+              <h4>Coming in</h4>
+              <div class="ledger-row"><span>Focus session</span><b><i class="coin"></i>+1 / min</b></div>
+              <div class="ledger-row"><span>Right answer</span><b><i class="coin"></i>+5</b></div>
+              <div class="ledger-row"><span>Flashcard session</span><b><i class="coin"></i>+15</b></div>
+            </div>
+            <div class="ledger-col">
+              <h4>Going out</h4>
+              <div class="ledger-row out"><span>Screen time</span><b>1–30 min</b></div>
+              <div class="ledger-row out"><span>A new piece</span><b>100–1,200</b></div>
+              <div class="ledger-row out"><span>Clear rubble</span><b>10</b></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="spot cell c-diff" data-reveal>
+          <img class="ic" src="assets/icons/stats.png" alt="">
+          <h3>Pick your difficulty</h3>
+          <p>How many coins a minute of screen time costs. Raising it is free; lowering it costs you.</p>
+          <div class="diff-meter" id="diffMeter">
+            <span><b>1</b>Easy</span><span class="on"><b>2</b>Medium</span><span><b>3</b>Hard</span>
+          </div>
+        </article>
+
+        <article class="spot cell c-stargaze" data-reveal>
+          <img class="ic" src="assets/icons/scroll.png" alt="">
+          <h3>Stargazing</h3>
+          <p>A bought scroll window is the night sky seen from flat on your back in tall grass — with every piece you've found wheeling slowly overhead.</p>
+          <i class="firefly" style="left:18%;bottom:30px;--d:7s;--x:30px;--y:-40px"></i>
+          <i class="firefly" style="left:55%;bottom:18px;--d:9s;--dl:-3s;--x:-20px;--y:-50px"></i>
+          <i class="firefly" style="left:80%;bottom:40px;--d:8s;--dl:-5s;--x:-30px;--y:-30px"></i>
+          <svg class="grass" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#0B1A1E" d="M0 70 L0 40 Q8 10 12 42 Q18 6 24 44 Q30 18 36 46 Q44 2 50 40 Q58 16 62 44 Q70 8 78 42 Q84 20 92 46 Q100 0 106 40 Q114 14 120 44 Q128 6 134 42 Q142 22 148 46 Q156 4 162 40 Q170 18 176 44 Q184 2 190 42 Q198 20 204 46 Q212 6 218 40 Q226 14 232 44 Q240 0 246 42 Q254 22 260 46 Q268 8 274 40 Q282 16 288 44 Q296 4 302 42 Q310 20 316 46 Q324 2 330 40 Q338 18 344 44 Q352 8 358 42 Q366 22 372 46 Q380 6 386 40 Q394 16 400 44 L400 70 Z"/></svg>
+        </article>
+
+        <article class="spot cell c-streak" data-reveal>
+          <span class="tag">The daily card</span>
+          <h3>Open it, keep the streak. The first five days bring gifts.</h3>
+          <p>Your streak is simply days in a row you opened Bauble — nothing to grind. Your first five days each carry a reward.</p>
+          <div class="streak-days">
+            <div><small>Day 1</small><b>+20</b><i class="coin"></i></div>
+            <div class="gift"><small>Day 2</small><img src="assets/thumbs/20-ocean-moon.png" alt="The Ocean Moon"></div>
+            <div><small>Day 3</small><b>+30</b><i class="coin"></i></div>
+            <div><small>Day 4</small><b>+40</b><i class="coin"></i></div>
+            <div class="gift"><small>Day 5</small><img src="assets/thumbs/14-sun-star.png" alt="The Sun Star"></div>
+          </div>
+        </article>
+
+        <article class="spot cell c-tiers" data-reveal>
+          <span class="tag">Tiers</span>
+          <h3>Long flights grow grander planets.</h3>
+          <p>Fifteen pieces build up with the length of the session that earned them — an hour or more, then two.</p>
+          <div class="tier-row">
+            <figure><img src="assets/sky/ocean-t1.png" alt="" width="70" height="70" loading="lazy"><figcaption>Under 60 min</figcaption></figure>
+            <figure><img src="assets/sky/ocean-t2.png" alt="" width="96" height="96" loading="lazy"><figcaption>60+ min</figcaption></figure>
+            <figure><img src="assets/sky/ocean-t3.png" alt="" width="124" height="124" loading="lazy"><figcaption>120+ min</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="spot cell c-desk" data-reveal>
+          <img class="ic" src="assets/icons/deskcheck.png" alt="">
+          <h3>Desk check</h3>
+          <p>Point the camera at your desk. A confirmed desk pays coins — and a miss just asks for another shot. It never scolds.</p>
+        </article>
+
+        <article class="spot cell c-private" data-reveal>
+          <img class="ic" src="assets/icons/profile.png" alt="">
           <h3>Offline-first &amp; private</h3>
-          <p>The whole block-and-quiz loop works in airplane mode. No ads, no analytics SDKs, and your Screen Time data never leaves your device.</p>
-        </div>
-        <div class="feature reveal" style="--d:0.18s">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17.2 8.6 4.2 4.2 0 0 1 17 17H7z"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg></div>
-          <h3>Optional sync</h3>
-          <p>Sign in with Apple to back up your collection and quiz history across devices. Entirely optional — the core app never needs an account.</p>
-        </div>
+          <p>The block-and-quiz loop works in airplane mode. Your Screen Time data never leaves your device — we couldn't read it if we wanted to.</p>
+        </article>
+
+        <article class="spot cell c-sync" data-reveal>
+          <img class="ic" src="assets/icons/collection.png" alt="">
+          <h3>Your collection, kept</h3>
+          <p>Every fact you collect becomes a numbered card, filed by pack. Sign in with Apple to back it up across devices.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ============ MCAT SPOTLIGHT ============ -->
-  <section class="spotlight" id="mcat">
+  <!-- ============ MCAT ============ -->
+  <section class="split" id="mcat">
     <div class="container">
-      <div class="copy reveal">
+      <div class="copy" data-reveal>
         <span class="eyebrow">Featured pack</span>
-        <h2>The MCAT Psych/Soc pack: study every time you try to scroll.</h2>
+        <h2 class="h2 split-words">The MCAT Psych/Soc pack: <em>study</em> every time you try to scroll.</h2>
         <p><strong>401 question-first behavioral-sciences cards</strong> covering sensation &amp; perception, states of consciousness &amp; sleep, and psychoactive drugs — written to test recall first, then teach.</p>
-        <p>Set Bauble to guard Instagram and TikTok, choose the MCAT pack, and every "just five minutes" becomes a review rep. You answer first; if you miss, the explanation of the right answer appears before you move on. Prep that happens at the exact moment you were about to waste time.</p>
+        <p>Guard Instagram and TikTok, choose the MCAT pack, and every "just five minutes" becomes a review rep. Prep that happens at the exact moment you were about to waste time. Try the card &rarr;</p>
         <div class="chips">
           <span class="chip">Sensation &amp; Perception</span>
           <span class="chip">Consciousness &amp; Sleep</span>
           <span class="chip">Psychoactive Drugs</span>
         </div>
         <div class="mcat-stat">
-          <div><strong>401</strong><span>Fact cards</span></div>
-          <div><strong>4</strong><span>Choices per question</span></div>
-          <div><strong>0</strong><span>Excuses left</span></div>
+          <div><strong data-count="401">401</strong><span>Fact cards</span></div>
+          <div><strong data-count="4">4</strong><span>Choices each</span></div>
+          <div><strong data-count="0">0</strong><span>Excuses left</span></div>
         </div>
       </div>
-      <div class="reveal" style="--d:0.15s">
-        <div class="sample-card">
+      <div class="quiz-wrap" data-reveal>
+        <div class="quiz-card" id="quizCard">
           <div class="card-meta">
             <span class="tag">MCAT Psych/Soc</span>
             <span class="tag">Question-first</span>
           </div>
-          <p class="question">Retinal disparity and convergence both give us a sense of depth. What kind of cues are they?</p>
-          <div class="choice correct-picked">Binocular cues, because they require both eyes</div>
-          <div class="choice">Monocular cues, because one eye is enough</div>
-          <div class="choice">Gestalt cues, because they group objects</div>
-          <div class="choice">Constancy cues, because they stabilize perception</div>
-          <p class="explain">Retinal disparity and convergence are binocular cues: both depend on comparing input from two eyes to judge depth.</p>
+          <div class="stamp quiz-stamp" aria-hidden="true">Collected</div>
+          <p class="q" id="quizQ">Retinal disparity and convergence both give us a sense of depth. What kind of cues are they?</p>
+          <div role="group" aria-labelledby="quizQ">
+            <button class="quiz-opt" type="button" data-right><span class="k">A</span>Binocular cues, because they require both eyes</button>
+            <button class="quiz-opt" type="button"><span class="k">B</span>Monocular cues, because one eye is enough</button>
+            <button class="quiz-opt" type="button"><span class="k">C</span>Gestalt cues, because they group objects</button>
+            <button class="quiz-opt" type="button"><span class="k">D</span>Constancy cues, because they stabilize perception</button>
+          </div>
+          <div class="quiz-result" id="quizResult" aria-live="polite"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ ANKI SPOTLIGHT ============ -->
-  <section class="spotlight anki grain" id="anki">
+  <!-- ============ ANKI ============ -->
+  <section class="split anki" id="anki">
     <div class="container">
-      <div class="anki-visual reveal" aria-hidden="true">
+      <div class="anki-visual" data-reveal aria-hidden="true">
         <span class="apkg-chip">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H7a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5V8.5L13 3z"/><path d="M13 3v5.5h5.5"/></svg>
           biochem-master-deck.apkg
         </span>
-        <svg class="import-arrow" width="34" height="42" viewBox="0 0 34 42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2v32M7 26l10 10 10-10"/></svg>
+        <div class="import-beam"></div>
         <div class="anki-fan">
           <div class="fan-card fan-1">
             <span class="tag">Card 1 / 1,204</span>
@@ -224,96 +444,126 @@
           </div>
         </div>
       </div>
-      <div class="copy reveal" style="--d:0.15s">
+      <div class="copy" data-reveal>
         <span class="eyebrow">Bring your own cards</span>
-        <h2>Your Anki decks, filed straight into your collection.</h2>
-        <p>Years of carefully built Anki decks shouldn't live in a separate app from your screen-time goals. Import any <strong>.apkg file</strong> and Bauble turns it into flashcard decks you can study — or put between yourself and your distractions.</p>
+        <h2 class="h2 split-words">Your Anki decks, <em>launched</em> straight into your collection.</h2>
+        <p>Years of carefully built decks shouldn't live in a separate app from your screen-time goals. Import any <strong>.apkg file</strong> and Bauble turns it into flashcard decks you can study — or put between yourself and your distractions.</p>
         <ul class="anki-list">
-          <li>
-            <span class="li-icon"><svg class="paw" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="7.1" cy="7.6" rx="2.5" ry="3.1"/><ellipse cx="13.1" cy="5.6" rx="2.4" ry="3.2"/><ellipse cx="18.6" cy="8.6" rx="2.3" ry="2.9"/><ellipse cx="21.1" cy="14.4" rx="2.1" ry="2.5"/><path d="M12.9 11.3c3 0 6.2 2.6 6.2 5.6 0 2.4-2 3.9-4.4 3.9-1.3 0-2.2-.5-3.4-.5s-2.1.6-3.4.6c-2.4 0-4.3-1.5-4.3-3.9 0-3.1 3.2-5.7 6.2-5.7z"/></svg></span>
-            <span><strong>Full .apkg import</strong> — decks, notes, and media parsed directly from the file you export out of Anki.</span>
-          </li>
-          <li>
-            <span class="li-icon"><svg class="paw" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="7.1" cy="7.6" rx="2.5" ry="3.1"/><ellipse cx="13.1" cy="5.6" rx="2.4" ry="3.2"/><ellipse cx="18.6" cy="8.6" rx="2.3" ry="2.9"/><ellipse cx="21.1" cy="14.4" rx="2.1" ry="2.5"/><path d="M12.9 11.3c3 0 6.2 2.6 6.2 5.6 0 2.4-2 3.9-4.4 3.9-1.3 0-2.2-.5-3.4-.5s-2.1.6-3.4.6c-2.4 0-4.3-1.5-4.3-3.9 0-3.1 3.2-5.7 6.2-5.7z"/></svg></span>
-            <span><strong>Cloze deletions supported</strong> — your <code>{{c1::…}}</code> cards render as proper fill-in-the-blank prompts.</span>
-          </li>
-          <li>
-            <span class="li-icon"><svg class="paw" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="7.1" cy="7.6" rx="2.5" ry="3.1"/><ellipse cx="13.1" cy="5.6" rx="2.4" ry="3.2"/><ellipse cx="18.6" cy="8.6" rx="2.3" ry="2.9"/><ellipse cx="21.1" cy="14.4" rx="2.1" ry="2.5"/><path d="M12.9 11.3c3 0 6.2 2.6 6.2 5.6 0 2.4-2 3.9-4.4 3.9-1.3 0-2.2-.5-3.4-.5s-2.1.6-3.4.6c-2.4 0-4.3-1.5-4.3-3.9 0-3.1 3.2-5.7 6.2-5.7z"/></svg></span>
-            <span><strong>Spaced repetition built in</strong> — cards are scheduled so the ones you're about to forget come back first.</span>
-          </li>
-          <li>
-            <span class="li-icon"><svg class="paw" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="7.1" cy="7.6" rx="2.5" ry="3.1"/><ellipse cx="13.1" cy="5.6" rx="2.4" ry="3.2"/><ellipse cx="18.6" cy="8.6" rx="2.3" ry="2.9"/><ellipse cx="21.1" cy="14.4" rx="2.1" ry="2.5"/><path d="M12.9 11.3c3 0 6.2 2.6 6.2 5.6 0 2.4-2 3.9-4.4 3.9-1.3 0-2.2-.5-3.4-.5s-2.1.6-3.4.6c-2.4 0-4.3-1.5-4.3-3.9 0-3.1 3.2-5.7 6.2-5.7z"/></svg></span>
-            <span><strong>100% on-device</strong> — imported decks are processed and stored on your iPhone and never uploaded anywhere.</span>
-          </li>
+          <li><img class="li-icon" src="assets/icons/sky.png" alt=""><span><strong>Full .apkg import</strong> — decks, subdecks, notes and media, parsed from the file you export out of Anki.</span></li>
+          <li><img class="li-icon" src="assets/icons/sky.png" alt=""><span><strong>Cloze deletions supported</strong> — your <code>{{c1::…}}</code> cards render as proper fill-in-the-blank prompts.</span></li>
+          <li><img class="li-icon" src="assets/icons/sky.png" alt=""><span><strong>Study by tag</strong> — filter by Anki's hierarchical tags and review just the slice you need.</span></li>
+          <li><img class="li-icon" src="assets/icons/sky.png" alt=""><span><strong>100% on-device</strong> — imported decks are processed and stored on your iPhone and never uploaded anywhere.</span></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- ============ PACK SHELF ============ -->
+  <!-- ============ PACKS ============ -->
   <section id="packs">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="section-head" data-reveal>
         <span class="eyebrow">The packs</span>
-        <h2>Packs included with the app.</h2>
-        <p>Hand-written information packs that ship with Bauble and work fully offline. Fun Facts and Geometry are free; Bauble Premium unlocks every pack — and every new pack the day it lands.</p>
+        <h2 class="split-words">Packs aboard <em>every</em> launch.</h2>
+        <p>Hand-written information packs that ship with Bauble and work fully offline — with new packs landing the day they're ready.</p>
       </div>
       <div class="packs-grid">
-        <div class="pack-card reveal" style="--d:0s">
-          <div class="pack-cover"><img src="assets/pack-psych-soc.jpg" alt="MCAT Psych/Soc pack cover art" loading="lazy"></div>
+        <article class="spot pack-card tilt" data-reveal>
+          <div class="pack-cover"><img src="assets/pack-psych-soc.jpg" alt="MCAT Psych/Soc pack cover: an atom with three orbits on a starry sky" loading="lazy"></div>
           <div class="pack-body">
-            <span class="tag">401 cards &middot; Premium</span>
+            <span class="tag">401 cards</span>
             <h3>MCAT Psych/Soc</h3>
             <p>Question-first behavioral sciences review: perception, consciousness, sleep, and psychoactive drugs.</p>
           </div>
-        </div>
-        <div class="pack-card reveal" style="--d:0.08s">
+        </article>
+        <article class="spot pack-card tilt" data-reveal>
           <div class="pack-cover"><img src="assets/pack-finance.jpg" alt="Personal Finance pack cover art" loading="lazy"></div>
           <div class="pack-body">
-            <span class="tag">164 cards &middot; Premium</span>
+            <span class="tag">164 cards</span>
             <h3>Personal Finance</h3>
             <p>The math of growing money — time value of money, compound interest, and future value, one card at a time.</p>
           </div>
-        </div>
-        <div class="pack-card reveal" style="--d:0.16s">
+        </article>
+        <article class="spot pack-card tilt" data-reveal>
           <div class="pack-cover"><img src="assets/pack-fun-facts.jpg" alt="Fun Facts pack cover art" loading="lazy"></div>
           <div class="pack-body">
             <span class="tag">113 cards</span>
             <h3>Fun Facts</h3>
             <p>The small, strange truths that don't fit anywhere else — filed one card at a time.</p>
           </div>
-        </div>
-        <div class="pack-card reveal" style="--d:0.24s">
+        </article>
+        <article class="spot pack-card tilt" data-reveal>
           <div class="pack-cover"><img src="assets/pack-geometry.jpg" alt="Geometry pack cover art" loading="lazy"></div>
           <div class="pack-body">
             <span class="tag">Starter pack</span>
             <h3>Geometry</h3>
             <p>Shapes, angles, and the surprising rules that bend once you leave the flat page.</p>
           </div>
-        </div>
+        </article>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head center" data-reveal>
+        <span class="eyebrow">Boarding pass</span>
+        <h2 class="split-words">Three days free. <em>Then</em> pick your orbit.</h2>
+        <p>One subscription unlocks everything: every pack, unlimited Anki decks, unlimited rules, the whole sky.</p>
+      </div>
+      <div class="plans">
+        <article class="spot plan" data-reveal>
+          <span class="tag">Monthly</span>
+          <div class="price">$8.99<small>/ month</small></div>
+          <p class="sub">Start with a 3-day free trial.</p>
+          <ul>
+            <li>Every pack, and every new one</li>
+            <li>Unlimited Anki decks and blocking rules</li>
+            <li>Focus flights and the full night sky</li>
+          </ul>
+          <a class="btn-ghost" href="https://apps.apple.com/us/app/bauble-screentime-flashcards/id6789819513">Start free trial</a>
+        </article>
+        <article class="spot plan best" data-reveal>
+          <span class="beam-border" aria-hidden="true"></span>
+          <span class="best-flag tag">Best value</span>
+          <span class="tag">Yearly</span>
+          <div class="price">$59.99<small>/ year</small></div>
+          <p class="sub">About $5.00 a month. 3-day free trial.</p>
+          <ul>
+            <li>Everything in Monthly</li>
+            <li>Over 40% less than paying monthly</li>
+            <li>One charge, a whole year of sky</li>
+          </ul>
+          <a class="pill" href="https://apps.apple.com/us/app/bauble-screentime-flashcards/id6789819513">Start free trial</a>
+        </article>
+      </div>
+      <p class="plans-note" data-reveal>US pricing; the App Store shows your local price. Cancel anytime in Settings &rarr; your name &rarr; Subscriptions.</p>
     </div>
   </section>
 
   <!-- ============ FAQ ============ -->
   <section class="faq" id="faq">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="section-head center" data-reveal>
         <span class="eyebrow">Field notes</span>
-        <h2>Questions, answered.</h2>
+        <h2 class="split-words">Questions, <em>answered.</em></h2>
       </div>
-      <div class="faq-list reveal">
+      <div class="faq-list" data-reveal>
         <details class="faq-item">
           <summary>Does Bauble need an internet connection?</summary>
-          <p class="faq-a">No. Blocking, the fact-quiz unlock loop, all bundled packs, and imported flashcards work entirely offline — airplane mode included. Only the optional account sync and subscription verification touch the network.</p>
+          <p class="faq-a">No. Blocking, focus sessions, the fact-quiz loop, all bundled packs and imported flashcards work entirely offline — airplane mode included. Only the optional account sync and subscription checks touch the network.</p>
         </details>
         <details class="faq-item">
           <summary>What happens if I answer a question wrong?</summary>
-          <p class="faq-a">You see the correct answer and a short explanation, and the apps stay locked. Then you draw a different card — no re-attempting the same question, because the point is that you actually read it.</p>
+          <p class="faq-a">You see the correct answer and a short explanation, and no coins change hands. Then you draw a different card — no re-attempting the same question, because the point is that you actually read it.</p>
         </details>
         <details class="faq-item">
-          <summary>Is Bauble free?</summary>
-          <p class="faq-a">The core loop is — blocking rules, the fact-quiz unlock, the Fun Facts and Geometry packs, and the collection. Bauble Premium unlocks every pack, unlimited Anki decks, and unlimited blocking rules: $8.99 a month or $59.99 a year (US pricing; the App Store shows your local price).</p>
+          <summary>What if I end a focus session early?</summary>
+          <p class="faq-a">In the first ten seconds you can cancel for nothing. After that, ending early keeps the coins you've earned, but the planet doesn't arrive — you leave a lump of space rubble in your sky instead. It's deliberately ugly, and it costs 10 coins to clear.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How much does Bauble cost?</summary>
+          <p class="faq-a">Monthly and yearly plans both start with a 3-day free trial: $8.99 a month or $59.99 a year (US pricing; the App Store shows your local price). One subscription unlocks everything. Apple handles all billing, and you can cancel any time in Settings.</p>
         </details>
         <details class="faq-item">
           <summary>Can I pause blocking for a day off?</summary>
@@ -321,30 +571,33 @@
         </details>
         <details class="faq-item">
           <summary>Can Bauble see which apps I block or use?</summary>
-          <p class="faq-a">No. App selections are stored as opaque tokens by Apple's Family Controls framework, and all Screen Time data stays on your device. It is never transmitted to us or anyone else — we couldn't read it even if we wanted to.</p>
+          <p class="faq-a">No. App selections are stored as opaque tokens by Apple's Family Controls framework, and all Screen Time data stays on your device. It is never transmitted to us or anyone else.</p>
         </details>
         <details class="faq-item">
           <summary>Is Bauble affiliated with the MCAT or the AAMC?</summary>
           <p class="faq-a">No. The MCAT Psych/Soc pack is independent study material. Bauble is not affiliated with, endorsed by, or sponsored by the AAMC or any examination body, and we make no promises about test scores.</p>
         </details>
         <details class="faq-item">
-          <summary>Why a panda?</summary>
-          <p class="faq-a">Pandas spend most of the day doing one thing slowly and thoroughly, and they are famously hard to rush. That is roughly the posture Bauble is after &mdash; not a warden shouting at you, just a small, patient animal sitting between you and the scroll, holding out a card.</p>
+          <summary>Why the night sky?</summary>
+          <p class="faq-a">Because attention, like stargazing, rewards patience. A sky fills slowly — one finished session, one moon — and you can't rush it or fake it. Look up after a few weeks and you'll see exactly how much focus you've put in, hanging there.</p>
         </details>
       </div>
     </div>
   </section>
 
-  <!-- ============ CLOSING CTA ============ -->
-  <section class="closing grain">
+  <!-- ============ CLOSING ============ -->
+  <section class="closing" id="closing">
     <div class="container">
-      <span class="eyebrow">Out now</span>
-      <h2>Trade minutes for marvels.</h2>
-      <p>Bauble is on the App Store for iPhone and Mac. Free to start &mdash; blocking rules, the fact-quiz unlock, and your first packs are included. The panda is already sitting in the bamboo with your next card.</p>
-      <a class="btn-badge" href="https://apps.apple.com/us/app/bauble-screentime-flashcards/id6789819513">
-        <img src="assets/app-store-badge.svg" alt="Download Bauble on the App Store" width="120" height="40">
-      </a>
+      <span class="eyebrow" data-reveal>Cleared for launch</span>
+      <h2 class="split-words">Trade minutes <br>for <em>marvels.</em></h2>
+      <p data-reveal>Bauble is on the App Store for iPhone and Mac. Start your 3-day free trial — the Full Moon is already waiting in its bubble.</p>
+      <div class="closing-ctas" data-reveal>
+        <a class="btn-badge magnetic" href="https://apps.apple.com/us/app/bauble-screentime-flashcards/id6789819513">
+          <img src="assets/app-store-badge.svg" alt="Download Bauble on the App Store" width="156" height="52">
+        </a>
+      </div>
     </div>
+    <div class="moonrise" aria-hidden="true"><img id="moonrise" src="assets/sky/01-full-moon.svg" alt="" loading="lazy"></div>
   </section>
 
   </main>
@@ -353,7 +606,7 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-brand">
-        <img src="assets/panda-mark.png" alt="">
+        <img src="assets/moon-mark.png" alt="">
         <span>Bauble</span>
       </div>
       <div class="footer-links">
@@ -366,38 +619,13 @@
       <span class="footer-copy">&copy; <span id="year">2026</span> Bauble</span>
     </div>
   </footer>
+  </div>
 
-  <script>
-    // Scroll reveal
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) { e.target.classList.add('revealed'); io.unobserve(e.target); }
-      }
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-    // Signature fact-card flip: pick the right answer, stamp COLLECTED, reset, repeat.
-    const flip = document.getElementById('cardFlip');
-    const correct = document.getElementById('correctChoice');
-    function runCycle() {
-      correct.classList.add('correct-picked');
-      setTimeout(() => flip.classList.add('flipped'), 900);
-      setTimeout(() => {
-        flip.classList.remove('flipped');
-        correct.classList.remove('correct-picked');
-      }, 6400);
-    }
-    if (reduceMotion) {
-      // one gentle crossfade to the collected state, no loop
-      setTimeout(() => { correct.classList.add('correct-picked'); flip.classList.add('flipped'); }, 1800);
-    } else {
-      setTimeout(runCycle, 1400);
-      setInterval(runCycle, 9400);
-    }
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/SplitText.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="site.js" defer></script>
   <script src="in-app-browser.js" defer></script>
 </body>
 </html>

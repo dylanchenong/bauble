@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["GQ4WHV894S.ong.quiz-app"],
+        "components": [
+          { "/": "/add/*", "comment": "A friend's invite link: opens Bauble on the friend request." }
+        ]
+      }
+    ]
+  }
+}

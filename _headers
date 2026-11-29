@@ -1,0 +1,7 @@
+# Cloudflare Pages response headers.
+
+# Apple fetches this to let baublestudy.app/add/<username> open the app
+# directly (universal links). It has no extension, so say what it is.
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+  Cache-Control: public, max-age=3600

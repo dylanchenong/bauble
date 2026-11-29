@@ -1,0 +1,6 @@
+# Cloudflare Pages rules.
+
+# Invite links: baublestudy.app/add/<username> is the one add.html page, which
+# reads the username from the address. Phones with Bauble never load it: the
+# link opens the app (see .well-known/apple-app-site-association).
+/add/*  /add  200

@@ -39,7 +39,7 @@
   <main class="legal-doc" id="main" tabindex="-1">
     <span class="eyebrow">Legal</span>
     <h1>Bauble Privacy Policy</h1>
-    <p class="effective">Effective date: October 19, 2026</p>
+    <p class="effective">Effective date: November 29, 2026</p>
     <p>This Privacy Policy describes how Bauble ("Bauble," "the app," "we," "us") collects, uses, and protects information when you use the Bauble iOS application. Bauble is designed to be offline-first and to collect the minimum data necessary to operate. We do not sell your data and we do not show ads. The app includes one third-party component, Meta's app-events software, used only to measure whether our own ads on Meta's platforms led to an install (Section 3.7). We do not use any other third-party analytics or advertising SDKs.</p>
     <p>Please read this policy carefully. By using Bauble, you agree to the practices described here. If you do not agree, please do not use the app.</p>
     <hr>
@@ -61,7 +61,7 @@
       <li><strong>Blocked app selections.</strong> Your choice of apps and categories to block is stored using Apple's Family Controls framework as an opaque token. Apple's framework intentionally does not reveal the names or identities of the selected apps to us — we could not read this information even if we wanted to.</li>
       <li><strong>Blocked website selections.</strong> Websites you choose to block — whether picked through Apple's picker (stored as the same kind of opaque token) or typed in as a website address — are stored on your device and used only to configure iOS's own website blocking and web content filter.</li>
       <li><strong>Blocking schedules and pause state.</strong> Your weekly blocking schedule and whether blocking is paused.</li>
-      <li><strong>Focus sessions and timers.</strong> Records of focus/timer sessions are device-specific and are not synced.</li>
+      <li><strong>Focus sessions and timers.</strong> Records of focus/timer sessions are device-specific and are not synced — unless you set up Friends, in which case only the dates and minutes described in Section 3.8 are sent.</li>
       <li><strong>Imported flashcard decks.</strong> If you import an Anki (.apkg) deck, its contents are processed and stored entirely on your device. Deck contents are never uploaded.</li>
       <li><strong>Spaced-repetition study data.</strong> Card schedules and review logs for flashcard study.</li>
       <li><strong>App settings.</strong> Unlock duration, appearance preferences, and similar configuration.</li>
@@ -121,6 +121,16 @@
       <li><strong>Limited Data Use.</strong> We enable Meta's Limited Data Use setting, under which Meta processes this information as our service provider where U.S. state privacy laws (such as California's) apply.</li>
     </ul>
     <p>Meta processes this information under its own Data Policy (<a href="https://www.facebook.com/privacy/policy/">https://www.facebook.com/privacy/policy/</a>). Information Meta receives is governed by Meta's retention practices, not ours, and we do not receive it back in identifiable form — we see only aggregate campaign results.</p>
+    <h3>3.8 Friends, leaderboards and Focus together (optional)</h3>
+    <p>If you choose to set up Friends (which requires signing in), we store the following so you can add friends, compare focus time with them, and focus together:</p>
+    <ul>
+      <li><strong>Your public profile.</strong> The display name and username you choose, and which of the app's planets you picked as your picture. Any signed-in Bauble user can find you by your username and see this profile, unless one of you has blocked the other.</li>
+      <li><strong>Your friends.</strong> Who you have added, who has added you, and anyone you have blocked. Reports you make about another user (the reason you pick) are kept so we can review them.</li>
+      <li><strong>Focus session summaries.</strong> For each focus session: when it started and ended, how many minutes it lasted, whether it ran its full length, and whether it was a Focus together session. Your friends see totals built from these (minutes, completed sessions) on the leaderboards. <strong>We never receive which apps or websites a session blocked, the name of the focus channel, or any Screen Time data.</strong></li>
+      <li><strong>Focus together sessions.</strong> Who was invited, who joined, the session length and times, and who ended a session early. Everyone in a session sees who ended it early.</li>
+      <li><strong>Push notification tokens.</strong> If you allow notifications, a token from Apple that lets us send you friend requests, invitations and session results through Apple's Push Notification service. Apple delivers these notifications; their content is the names and session details above.</li>
+    </ul>
+    <p>You can remove friends, block or report users from the Friends screen. All of this is deleted when you delete your account (Section 8).</p>
     <h2>4. Screen Time and Family Controls disclosure</h2>
     <p>Bauble uses Apple's Family Controls, Managed Settings, and Device Activity frameworks to block apps and websites you select, on schedules you set.</p>
     <ul>

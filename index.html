@@ -8,7 +8,11 @@
   <meta property="og:title" content="Bauble — Trade the scroll for the stars">
   <meta property="og:description" content="Block distracting apps. Focus, learn, earn your screen time — and grow a night sky of moons and stars, one finished session at a time. On the App Store for iPhone and Mac.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/app-icon-1024.png">
+  <meta property="og:image" content="https://baublestudy.app/assets/app-icon-1024.png">
+  <meta property="og:url" content="https://baublestudy.app/">
+  <meta property="og:site_name" content="Bauble">
+  <link rel="canonical" href="https://baublestudy.app/">
+  <link rel="alternate" type="application/rss+xml" title="Bauble blog" href="https://baublestudy.app/blog/feed.xml">
   <meta name="theme-color" content="#070C22">
   <link rel="icon" type="image/png" href="assets/app-icon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -18,6 +22,141 @@
   <link rel="preload" as="image" href="assets/sky/bubble-full-moon.svg">
   <link rel="stylesheet" href="assets/vendor/lenis.css">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MobileApplication",
+        "@id": "https://baublestudy.app/#app",
+        "name": "Bauble",
+        "alternateName": "Bauble: Screentime Flashcards",
+        "url": "https://baublestudy.app/",
+        "installUrl": "https://apps.apple.com/us/app/bauble-screentime-flashcards/id6789819513",
+        "sameAs": [
+          "https://apps.apple.com/us/app/bauble-screentime-flashcards/id6789819513"
+        ],
+        "image": "https://baublestudy.app/assets/app-icon-1024.png",
+        "operatingSystem": "iOS, macOS",
+        "applicationCategory": "EducationalApplication",
+        "applicationSubCategory": "Productivity",
+        "description": "Bauble blocks distracting apps on schedules you set. Earn screen time back by finishing focus sessions and answering questions from built-in study packs, including a 401-card MCAT Psych/Soc pack, or your own imported Anki decks.",
+        "featureList": [
+          "Scheduled app and website blocking with Apple Screen Time",
+          "Focus sessions that earn coins",
+          "One-question quizzes on short facts to earn screen time",
+          "MCAT Psych/Soc pack with 401 question-first cards",
+          "Anki .apkg deck import with cloze deletions",
+          "Works offline"
+        ],
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Monthly",
+            "price": "8.99",
+            "priceCurrency": "USD",
+            "description": "Monthly subscription with a 3-day free trial"
+          },
+          {
+            "@type": "Offer",
+            "name": "Yearly",
+            "price": "59.99",
+            "priceCurrency": "USD",
+            "description": "Yearly subscription with a 3-day free trial"
+          }
+        ],
+        "publisher": {
+          "@id": "https://baublestudy.app/#org"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://baublestudy.app/#org",
+        "name": "Bauble",
+        "url": "https://baublestudy.app/",
+        "logo": "https://baublestudy.app/assets/app-icon-1024.png",
+        "email": "bauble.the.app@gmail.com"
+      },
+      {
+        "@type": "WebSite",
+        "name": "Bauble",
+        "url": "https://baublestudy.app/",
+        "publisher": {
+          "@id": "https://baublestudy.app/#org"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Bauble need an internet connection?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Blocking, focus sessions, the fact-quiz loop, all bundled packs and imported flashcards work entirely offline — airplane mode included. Only the optional account sync and subscription checks touch the network."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I answer a question wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You see the correct answer and a short explanation, and no coins change hands. Then you draw a different card — no re-attempting the same question, because the point is that you actually read it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I end a focus session early?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In the first ten seconds you can cancel for nothing. After that, ending early keeps the coins you've earned, but the planet doesn't arrive — you leave a lump of space rubble in your sky instead. It's deliberately ugly, and it costs 10 coins to clear."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does Bauble cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Monthly and yearly plans both start with a 3-day free trial: $8.99 a month or $59.99 a year (US pricing; the App Store shows your local price). One subscription unlocks everything. Apple handles all billing, and you can cancel any time in Settings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I pause blocking for a day off?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, with a plainly visible pause toggle. Bauble is a self-management tool, not a warden — fighting you isn't the goal."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Bauble see which apps I block or use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. App selections are stored as opaque tokens by Apple's Family Controls framework, and all Screen Time data stays on your device. It is never transmitted to us or anyone else."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Bauble affiliated with the MCAT or the AAMC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The MCAT Psych/Soc pack is independent study material. Bauble is not affiliated with, endorsed by, or sponsored by the AAMC or any examination body, and we make no promises about test scores."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why the night sky?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because attention, like stargazing, rewards patience. A sky fills slowly — one finished session, one moon — and you can't rush it or fake it. Look up after a few weeks and you'll see exactly how much focus you've put in, hanging there."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <script>
     // Hide the hero's parts until the intro plays — but only while the
     // script that plays it is on its way. If it never arrives, show them.
@@ -389,6 +528,7 @@
         <h2 class="h2 split-words">The MCAT Psych/Soc pack: <em>study</em> every time you try to scroll.</h2>
         <p><strong>401 question-first behavioral-sciences cards</strong> covering sensation &amp; perception, states of consciousness &amp; sleep, and psychoactive drugs — written to test recall first, then teach.</p>
         <p>Guard Instagram and TikTok, choose the MCAT pack, and every "just five minutes" becomes a review rep. Prep that happens at the exact moment you were about to waste time. Try the card &rarr;</p>
+          <p class="mcat-guide"><a href="blog/mcat-psych-soc-on-your-phone.html">Read the guide: how to study MCAT Psych/Soc on your phone</a></p>
         <div class="chips">
           <span class="chip">Sensation &amp; Perception</span>
           <span class="chip">Consciousness &amp; Sleep</span>
@@ -610,6 +750,7 @@
         <span>Bauble</span>
       </div>
       <div class="footer-links">
+        <a href="blog/">Blog</a>
         <a href="terms.html">Terms of Use</a>
         <a href="support.html">Support</a>
         <a href="privacy.html">Privacy Policy</a>

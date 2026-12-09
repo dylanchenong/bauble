@@ -1364,6 +1364,8 @@ section { position: relative; padding: 130px 0; }
 }
 .split .copy p { font-size: 16.5px; color: #B9B6C8; margin-bottom: 16px; }
 .split .copy p strong { color: var(--parchment); font-weight: 600; }
+.split .copy .mcat-guide a { color: var(--starlight); text-decoration-color: rgba(191, 211, 255, 0.4); text-underline-offset: 3px; }
+.split .copy .mcat-guide a:hover { color: var(--gold-bright); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 6px; }
 
 .mcat-stat {
@@ -1882,6 +1884,56 @@ section { position: relative; padding: 130px 0; }
 .legal-doc th, .legal-doc td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); color: #C4C0D0; vertical-align: top; }
 .legal-doc th { color: var(--parchment); font-weight: 600; }
 .legal-doc code { font-family: var(--font-mono); font-size: 0.88em; color: var(--starlight); }
+
+/* ============================================================
+   BLOG — posts reuse the legal page's reading column
+   ============================================================ */
+.post p, .post li { font-size: 17px; line-height: 1.7; }
+.post .eyebrow, .blog-index .eyebrow { text-decoration: none; color: var(--gold); }
+.post .eyebrow:hover { color: var(--gold-bright); }
+.post h1 { font-size: clamp(32px, 4.6vw, 46px); }
+.post h2 { scroll-margin-top: 90px; }
+.post h3 { scroll-margin-top: 90px; }
+.post em { color: var(--parchment); }
+.post blockquote {
+  margin: 0 0 18px;
+  padding: 4px 0 4px 20px;
+  border-left: 2px solid var(--gold);
+}
+.post blockquote p { color: var(--bone); font-style: italic; }
+.table-wrap { overflow-x: auto; margin: 6px 0 22px; -webkit-overflow-scrolling: touch; }
+.table-wrap table { margin: 0; min-width: 520px; }
+.post td:first-child { color: var(--parchment); font-weight: 500; }
+
+.post-cta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 56px;
+  padding: 22px 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-l);
+  background: var(--glass);
+}
+.post-cta img { border-radius: 13px; flex-shrink: 0; }
+.post-cta div { flex: 1; }
+.post-cta p { margin: 0; font-size: 15px; }
+.post-cta .post-cta-title { font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--parchment); margin-bottom: 4px; }
+.post-cta .pill { flex-shrink: 0; }
+.legal-doc .post-cta a.pill, .legal-doc .post-cta a.pill:hover { color: var(--space-1); text-decoration: none; }
+@media (max-width: 600px) {
+  .post-cta { flex-direction: column; align-items: flex-start; }
+}
+
+.blog-index .lede-s { font-size: 18px; color: #C4C0D0; margin-bottom: 36px; }
+.post-list { list-style: none; margin: 0 !important; padding: 0; }
+.post-list li { margin: 0; border-top: 1px solid var(--line); }
+.post-list li:last-child { border-bottom: 1px solid var(--line); }
+.legal-doc .post-list a { display: block; padding: 24px 0; text-decoration: none; color: inherit; }
+.post-list-date { display: block; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ash); margin-bottom: 8px; }
+.post-list-title { display: block; font-family: var(--font-display); font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--parchment); margin-bottom: 8px; transition: color 0.2s; }
+.post-list a:hover .post-list-title, .post-list a:focus-visible .post-list-title { color: var(--gold-bright); }
+.post-list-desc { display: block; font-size: 16px; color: #C4C0D0; }
 
 /* ============================================================
    REDUCED MOTION — crossfades instead of movement, matching the

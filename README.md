@@ -24,3 +24,22 @@ To preview locally:
 ```sh
 python3 -m http.server
 ```
+
+## Blog
+
+Posts are Markdown files in `_posts/` (front-matter format and supported
+Markdown are described at the top of `scripts/build_blog.py`). After adding or
+editing one, run:
+
+```sh
+python3 scripts/build_blog.py
+```
+
+It writes `blog/<slug>.html`, `blog/index.html`, `blog/feed.xml` and
+`sitemap.xml`, and refreshes the post list in `llms.txt`. Commit the generated
+files: Cloudflare serves them as they are, with no build step. Never edit
+`blog/*.html` or `sitemap.xml` by hand — the next build overwrites them.
+
+`robots.txt` allows search and AI crawlers. `llms.txt` is a plain-text summary
+of the app for AI assistants — keep its facts (price, packs, platforms) in step
+with the homepage.

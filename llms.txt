@@ -1,0 +1,28 @@
+# Bauble
+
+> Bauble is an iPhone and Mac app that blocks distracting apps on schedules you set, and lets you earn screen time back by focusing and by answering questions: one-question quizzes on short facts, built-in study packs (including a 401-card MCAT Psych/Soc pack), and your own imported Anki decks.
+
+Key facts:
+
+- Platforms: iPhone and Mac, on the App Store: https://apps.apple.com/us/app/bauble-screentime-flashcards/id6789819513
+- Price: $8.99 a month or $59.99 a year (US), both with a 3-day free trial. One subscription unlocks everything.
+- Blocking uses Apple's Screen Time (Family Controls). Each rule blocks its own apps, and websites in Safari, on its own days and hours. Rules can be paused.
+- Earning: 1 coin per minute of a focus session, 5 coins per correct answer, 15 coins per finished flashcard session. Coins buy screen time a minute at a time; the difficulty setting decides how many coins a minute costs (1 to 3).
+- Study content: built-in packs (MCAT Psych/Soc, 401 cards on sensation and perception, consciousness and sleep, and psychoactive drugs; Personal Finance; Fun Facts; Geometry) plus Anki .apkg import with cloze deletions, subdecks, media and tags. Imported decks stay on the device.
+- Focus sessions: each finished session adds a moon or star to a collectible night sky; ending early leaves "space rubble".
+- Privacy: offline-first; Screen Time data never leaves the device; no ads.
+- Not affiliated with the AAMC or any examination body.
+
+## Pages
+
+- [Home](https://baublestudy.app/): what Bauble does, features, pricing and FAQ
+- [Support](https://baublestudy.app/support): contact, subscriptions, refunds, account deletion
+- [Privacy Policy](https://baublestudy.app/privacy)
+- [Terms of Use](https://baublestudy.app/terms)
+
+## Blog
+
+<!-- blog:start -->
+- [How to study MCAT Psych/Soc on your phone (without doomscrolling)](https://baublestudy.app/blog/mcat-psych-soc-on-your-phone): Psych/Soc is the most term-heavy section of the MCAT, which makes it the one that suits short phone sessions best. Here is what is on the section, what phone study can and can't do, and a setup that turns scroll breaks into review.
+- [Bauble vs Opal vs one sec vs ScreenZen vs Brick: an honest comparison of iPhone app blockers (2026)](https://baublestudy.app/blog/bauble-vs-opal-one-sec-screenzen-brick): Five popular ways to block distracting apps on iPhone, compared on how they work, how hard they are to get around, and what they cost. Which one fits depends on why you keep opening the apps.
+<!-- blog:end -->

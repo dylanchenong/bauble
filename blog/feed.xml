@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>The Bauble blog</title>
+  <link>https://baublestudy.app/blog/</link>
+  <description>Guides to studying more and scrolling less.</description>
+  <language>en</language>
+  <item>
+    <title>How to study MCAT Psych/Soc on your phone (without doomscrolling)</title>
+    <link>https://baublestudy.app/blog/mcat-psych-soc-on-your-phone</link>
+    <guid>https://baublestudy.app/blog/mcat-psych-soc-on-your-phone</guid>
+    <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Psych/Soc is the most term-heavy section of the MCAT, which makes it the one that suits short phone sessions best. Here is what is on the section, what phone study can and can't do, and a setup that turns scroll breaks into review.</description>
+  </item>
+  <item>
+    <title>Bauble vs Opal vs one sec vs ScreenZen vs Brick: an honest comparison of iPhone app blockers (2026)</title>
+    <link>https://baublestudy.app/blog/bauble-vs-opal-one-sec-screenzen-brick</link>
+    <guid>https://baublestudy.app/blog/bauble-vs-opal-one-sec-screenzen-brick</guid>
+    <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Five popular ways to block distracting apps on iPhone, compared on how they work, how hard they are to get around, and what they cost. Which one fits depends on why you keep opening the apps.</description>
+  </item>
+</channel>
+</rss>

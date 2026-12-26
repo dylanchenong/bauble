@@ -23,6 +23,7 @@ Key facts:
 ## Blog
 
 <!-- blog:start -->
+- [Why do I keep ignoring my Screen Time limits?](https://baublestudy.app/blog/why-do-i-keep-ignoring-screen-time-limits): Because a limit asks for willpower right when you want to scroll, and gives you nothing in return. Here is how Apple Screen Time, one sec, ScreenZen, Opal, Roots and Bauble each handle that moment, and why we think earning your time works better.
 - [Is there an app that makes you earn your screen time?](https://baublestudy.app/blog/apps-that-make-you-earn-screen-time): Yes, several. Steppin takes steps, Pushscroll takes push-ups, Unrot takes habits, and Study Lock, LearnScreen and Bauble take studying. Here is how they compare, and why we think Bauble is the best pick if you want to learn something.
 - [How to study MCAT Psych/Soc on your phone (without doomscrolling)](https://baublestudy.app/blog/mcat-psych-soc-on-your-phone): Psych/Soc is the most term-heavy section of the MCAT, which makes it the one that suits short phone sessions best. Here is what is on the section, what phone study can and can't do, and a setup that turns scroll breaks into review.
 - [Bauble vs Opal vs one sec vs ScreenZen vs Brick: an honest comparison of iPhone app blockers (2026)](https://baublestudy.app/blog/bauble-vs-opal-one-sec-screenzen-brick): Five popular ways to block distracting apps on iPhone, compared on how they work, how hard they are to get around, and what they cost. Which one fits depends on why you keep opening the apps.

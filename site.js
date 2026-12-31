@@ -36,15 +36,22 @@
     var W = 0, H = 0, dpr = 1, stars = [], meteors = [];
     var warp = 0, warpTarget = 0, mx = 0, my = 0, tmx = 0, tmy = 0;
     var nextMeteor = 2500, running = true, last = 0;
-    var TINTS = ['255,255,255', '255,255,255', '191,211,255', '255,236,190', '214,200,255'];
+    var TINTS = ['rgb(255,255,255)', 'rgb(255,255,255)', 'rgb(191,211,255)', 'rgb(255,236,190)', 'rgb(214,200,255)'];
+    var seenY = -1, sizedW = 0;
 
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = window.innerWidth;
+      // Phones fire resize whenever the address bar slides: only ever grow the
+      // canvas then, and keep the same stars instead of dealing a new sky.
+      var sameWidth = window.innerWidth === sizedW;
+      if (sameWidth && !finePointer && window.innerHeight <= H) return;
+      W = sizedW = window.innerWidth;
       H = window.innerHeight;
+      cv.style.height = finePointer ? '' : H + 'px';
       cv.width = Math.round(W * dpr);
       cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (sameWidth && !finePointer) { if (reduce) draw(0); return; }
       var n = Math.min(760, Math.round((W * H) / 2300));
       stars = [];
       for (var i = 0; i < n; i++) {
@@ -66,7 +73,7 @@
     function spark(x, y, r, a, c) {
       // the app's four-point glint, for the nearest, brightest stars
       ctx.globalAlpha = a;
-      ctx.fillStyle = 'rgb(' + c + ')';
+      ctx.fillStyle = c;
       ctx.beginPath();
       for (var i = 0; i < 8; i++) {
         var an = i * Math.PI / 4 - Math.PI / 2, rr = i % 2 ? r * 0.22 : r;
@@ -102,7 +109,7 @@
           var x2 = cx + dx * k, y2 = cy + dy * k;
           var len = warp * depth * 0.35;
           ctx.globalAlpha = Math.min(1, alpha * (1 + warp));
-          ctx.strokeStyle = 'rgb(' + s.c + ')';
+          ctx.strokeStyle = s.c;
           ctx.lineWidth = s.r * (1 + warp * 0.6);
           ctx.beginPath();
           ctx.moveTo(x2, y2);
@@ -112,7 +119,7 @@
           spark(x, y, s.r * 3.2, alpha, s.c);
         } else {
           ctx.globalAlpha = alpha;
-          ctx.fillStyle = 'rgb(' + s.c + ')';
+          ctx.fillStyle = s.c;
           ctx.fillRect(x - s.r / 2, y - s.r / 2, s.r, s.r);
         }
       }
@@ -147,7 +154,11 @@
 
     function loop(t) {
       if (!running) return;
-      if (t - last > 12) { draw(t); last = t; }
+      // Full rate while anything travels; a slow twinkle only needs 30fps.
+      var y = window.scrollY || 0;
+      var moving = y !== seenY || meteors.length || warp > 0.01 || warpTarget > 0.01 ||
+        Math.abs(tmx - mx) > 0.004 || Math.abs(tmy - my) > 0.004;
+      if (t - last > (moving ? 12 : 30)) { draw(t); last = t; seenY = y; }
       requestAnimationFrame(loop);
     }
 
@@ -170,6 +181,64 @@
     }
     return { setWarp: function (v) { warpTarget = reduce ? 0 : v; } };
   })();
+
+  /* ----------------------------------------------------------
+     1b. Live art: an animated SVG in an <img> repaints at the
+         screen's full rate and can't be told not to. Inlined (in a
+         shadow root, so ids can't collide) we hold its clock and step
+         it at 20fps, only while it is on screen. Its cycles run for
+         seconds, and the bobbing is CSS, still at full rate.
+     ---------------------------------------------------------- */
+  var liveArt = (function () {
+    var FRAME = 50, arts = [], timer = 0;
+    function step() {
+      var now = performance.now() / 1000;
+      arts.forEach(function (a) { if (a.on) a.svg.setCurrentTime(now - a.t0); });
+    }
+    function sync() {
+      var want = !document.hidden && arts.some(function (a) { return a.on; });
+      if (want && !timer) timer = setInterval(step, FRAME);
+      if (!want && timer) { clearInterval(timer); timer = 0; }
+    }
+    document.addEventListener('visibilitychange', sync);
+    return function (img, url) {
+      if (!img.attachShadow || !window.fetch) { img.src = url; return; }
+      fetch(url).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (text) {
+        var svg = document.importNode(new DOMParser().parseFromString(text, 'image/svg+xml').documentElement, true);
+        if (!svg.setCurrentTime) return;
+        svg.setAttribute('style', 'display:block;width:100%;height:100%');
+        var title = svg.querySelector('title');
+        if (title) title.remove(); // browsers show it as a tooltip once inlined
+        var host = document.createElement('span');
+        host.className = 'live-art';
+        host.setAttribute('aria-hidden', 'true');
+        host.attachShadow({ mode: 'open' }).appendChild(svg);
+        img.replaceWith(host);
+        svg.pauseAnimations();
+        var art = { svg: svg, on: false, t0: performance.now() / 1000 };
+        arts.push(art);
+        new IntersectionObserver(function (en) { art.on = en[en.length - 1].isIntersecting; sync(); }).observe(host);
+      }).catch(function () {}); // the still image simply stays
+    };
+  })();
+
+  // The hero's moon (once its entrance is over) and the closing moonrise
+  // (once it is near) get the same treatment.
+  if (!reduce && window.IntersectionObserver) {
+    window.addEventListener('load', function () {
+      var heroImg = $('#companion img');
+      if (heroImg) setTimeout(function () { liveArt(heroImg, heroImg.getAttribute('src')); }, 3000);
+    });
+    var riseImg = $('#moonrise img');
+    if (riseImg) {
+      var riseIO = new IntersectionObserver(function (en) {
+        if (!en[en.length - 1].isIntersecting) return;
+        riseIO.disconnect();
+        liveArt(riseImg, riseImg.getAttribute('src'));
+      }, { rootMargin: '600px 0px' });
+      riseIO.observe($('.moonrise'));
+    }
+  }
 
   /* ----------------------------------------------------------
      2. Smooth scroll (Lenis), wired to ScrollTrigger
@@ -353,10 +422,7 @@
         entries.forEach(function (en) {
           if (!en.isIntersecting) return;
           $$('[data-anim]', field).forEach(function (p) {
-            var img = $('img', p);
-            var anim = new Image();
-            anim.onload = function () { img.src = anim.src; };
-            anim.src = p.getAttribute('data-anim');
+            liveArt($('img', p), p.getAttribute('data-anim'));
           });
           upIO.disconnect();
         });
@@ -533,8 +599,10 @@
   }
 
   // Split only once the faces are in, so words are measured in Fraunces.
-  var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 1500); })]).then(choreograph);
+  // Wait for that one face only: the hero is invisible until this runs.
+  var facesReady = document.fonts && document.fonts.load
+    ? document.fonts.load('600 60px Fraunces').catch(function () {}) : Promise.resolve();
+  Promise.race([facesReady, new Promise(function (r) { setTimeout(r, 1000); })]).then(choreograph);
 
   function choreograph() {
   // the hero
@@ -571,13 +639,16 @@
     .to('.hero-scroll', { opacity: 0, ease: 'none' }, 0);
 
   // headings that rise word by word
+  // (all below the fold, so these can wait for every face)
   if (window.SplitText) {
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
     $$('.split-words').forEach(function (h) {
       var s = new SplitText(h, { type: 'words', mask: 'words', wordsClass: 'split' });
       gsap.from(s.words, {
         yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.05,
         scrollTrigger: { trigger: h, start: 'top 86%' }
       });
+    });
     });
   }
 

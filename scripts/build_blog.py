@@ -247,11 +247,8 @@ def page(*, title, description, canonical, body, head_extra="", og_type="website
   <meta property="og:site_name" content="Bauble">
   <meta name="theme-color" content="#070C22">
   <link rel="alternate" type="application/rss+xml" title="Bauble blog" href="{SITE}/blog/feed.xml">
-  <link rel="icon" type="image/png" href="../assets/app-icon.png">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
 {head_extra}
 </head>
@@ -265,7 +262,7 @@ def page(*, title, description, canonical, body, head_extra="", og_type="website
     <div class="container">
       <div class="nav-shell">
       <a class="brand" href="../index.html">
-        <img src="../assets/moon-mark.png" alt="">
+        <img src="../assets/moon-mark.webp" alt="">
         <span>Bauble</span>
       </a>
       <div class="nav-links">
@@ -284,7 +281,7 @@ def page(*, title, description, canonical, body, head_extra="", og_type="website
   <footer class="site-footer">
     <div class="container">
       <div class="footer-brand">
-        <img src="../assets/moon-mark.png" alt="">
+        <img src="../assets/moon-mark.webp" alt="">
         <span>Bauble</span>
       </div>
       <div class="footer-links">
@@ -360,7 +357,7 @@ def post_page(p):
 {p["body"]}
     </article>
     <aside class="post-cta" aria-label="Get Bauble">
-      <img src="../assets/app-icon.png" alt="" width="56" height="56">
+      <img src="../assets/app-icon.webp" alt="" width="56" height="56">
       <div>
         <p class="post-cta-title">Bauble: screen time you earn back by studying</p>
         <p>Block distracting apps on your schedule, and unlock them by answering a question from your own Anki deck or a built-in pack. iPhone and Mac, 3-day free trial.</p>

@@ -5,3 +5,9 @@
 /.well-known/apple-app-site-association
   Content-Type: application/json
   Cache-Control: public, max-age=3600
+
+# Images, fonts and vendored libraries: reuse without asking for a week, then
+# refresh in the background. When one changes, give it a new file name. (HTML,
+# styles.css and site.js keep Cloudflare's default of revalidating every time.)
+/assets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000

@@ -14,14 +14,18 @@
   <link rel="canonical" href="https://baublestudy.app/">
   <link rel="alternate" type="application/rss+xml" title="Bauble blog" href="https://baublestudy.app/blog/feed.xml">
   <meta name="theme-color" content="#070C22">
-  <link rel="icon" type="image/png" href="assets/app-icon.png">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/sky/bubble-full-moon.svg">
   <link rel="stylesheet" href="assets/vendor/lenis.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-latin.woff2" crossorigin>
+  <!-- The hero stays hidden until these run, so they outrank the images. -->
+  <script src="assets/vendor/gsap.min.js" defer fetchpriority="high"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer fetchpriority="high"></script>
+  <script src="assets/vendor/SplitText.min.js" defer fetchpriority="high"></script>
+  <script src="assets/vendor/lenis.min.js" defer fetchpriority="high"></script>
+  <script src="site.js" defer fetchpriority="high"></script>
+  <script src="in-app-browser.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -177,7 +181,7 @@
     <div class="container">
       <div class="nav-shell">
         <a class="brand" href="#top">
-          <img src="assets/moon-mark.png" alt="">
+          <img src="assets/moon-mark.webp" alt="">
           <span>Bauble</span>
         </a>
         <div class="nav-links">
@@ -219,10 +223,10 @@
         <div class="halo"></div>
         <div class="orbit o1"></div>
         <div class="orbit o2"></div>
-        <div class="orbiter" style="--dur:46s; --delay:-6s; --r:min(280px, 46vw); --size:62px"><img src="assets/thumbs/09-gold-star.png" alt=""></div>
-        <div class="orbiter" style="--dur:46s; --delay:-29s; --r:min(280px, 46vw); --size:76px"><img src="assets/thumbs/05-ringed-moon.png" alt=""></div>
-        <div class="orbiter" style="--dur:30s; --delay:-12s; --r:min(218px, 36vw); --size:50px"><img src="assets/thumbs/08-lavender-moon.png" alt=""></div>
-        <div class="orbiter" style="--dur:30s; --delay:-26s; --r:min(218px, 36vw); --size:56px"><img src="assets/thumbs/25-spiral-galaxy.png" alt=""></div>
+        <div class="orbiter" style="--dur:46s; --delay:-6s; --r:min(280px, 46vw); --size:62px"><img src="assets/thumbs/09-gold-star.webp" alt=""></div>
+        <div class="orbiter" style="--dur:46s; --delay:-29s; --r:min(280px, 46vw); --size:76px"><img src="assets/thumbs/05-ringed-moon.webp" alt=""></div>
+        <div class="orbiter" style="--dur:30s; --delay:-12s; --r:min(218px, 36vw); --size:50px"><img src="assets/thumbs/08-lavender-moon.webp" alt=""></div>
+        <div class="orbiter" style="--dur:30s; --delay:-26s; --r:min(218px, 36vw); --size:56px"><img src="assets/thumbs/25-spiral-galaxy.webp" alt=""></div>
         <div class="companion" id="companion">
           <img src="assets/sky/bubble-full-moon.svg" alt="" width="400" height="400" fetchpriority="high">
         </div>
@@ -234,36 +238,36 @@
   <!-- ============ THE THIRTY ============ -->
   <div class="belt" aria-label="The thirty moons, stars and deep-sky pieces you can collect">
     <div class="belt-track" id="beltTrack">
-      <div class="belt-item"><img src="assets/thumbs/01-full-moon.png" alt="" loading="lazy">Full Moon</div>
-      <div class="belt-item"><img src="assets/thumbs/02-golden-crescent.png" alt="" loading="lazy">Golden Crescent</div>
-      <div class="belt-item"><img src="assets/thumbs/03-half-moon.png" alt="" loading="lazy">Half Moon</div>
-      <div class="belt-item"><img src="assets/thumbs/04-harvest-moon.png" alt="" loading="lazy">Harvest Moon</div>
-      <div class="belt-item"><img src="assets/thumbs/05-ringed-moon.png" alt="" loading="lazy">Ringed Moon</div>
-      <div class="belt-item"><img src="assets/thumbs/06-ice-moon.png" alt="" loading="lazy">Ice Moon</div>
-      <div class="belt-item"><img src="assets/thumbs/07-eclipse.png" alt="" loading="lazy">Eclipse</div>
-      <div class="belt-item"><img src="assets/thumbs/08-lavender-moon.png" alt="" loading="lazy">Lavender Moon</div>
-      <div class="belt-item"><img src="assets/thumbs/09-gold-star.png" alt="" loading="lazy">Gold Star</div>
-      <div class="belt-item"><img src="assets/thumbs/10-puffy-star.png" alt="" loading="lazy">Puffy Star</div>
-      <div class="belt-item"><img src="assets/thumbs/11-north-star.png" alt="" loading="lazy">North Star</div>
-      <div class="belt-item"><img src="assets/thumbs/12-shooting-star.png" alt="" loading="lazy">Shooting Star</div>
-      <div class="belt-item"><img src="assets/thumbs/13-compass-star.png" alt="" loading="lazy">Compass Star</div>
-      <div class="belt-item"><img src="assets/thumbs/14-sun-star.png" alt="" loading="lazy">Sun Star</div>
-      <div class="belt-item"><img src="assets/thumbs/15-binary-stars.png" alt="" loading="lazy">Binary Stars</div>
-      <div class="belt-item"><img src="assets/thumbs/16-crystal-star.png" alt="" loading="lazy">Crystal Star</div>
-      <div class="belt-item"><img src="assets/thumbs/17-nova-star.png" alt="" loading="lazy">Nova Star</div>
-      <div class="belt-item"><img src="assets/thumbs/18-cheese-moon.png" alt="" loading="lazy">Cheese Moon</div>
-      <div class="belt-item"><img src="assets/thumbs/19-lava-moon.png" alt="" loading="lazy">Lava Moon</div>
-      <div class="belt-item"><img src="assets/thumbs/20-ocean-moon.png" alt="" loading="lazy">Ocean Moon</div>
-      <div class="belt-item"><img src="assets/thumbs/21-comet.png" alt="" loading="lazy">Comet</div>
-      <div class="belt-item"><img src="assets/thumbs/22-belt-moon.png" alt="" loading="lazy">Belt Moon</div>
-      <div class="belt-item"><img src="assets/thumbs/23-pulsar.png" alt="" loading="lazy">Pulsar</div>
-      <div class="belt-item"><img src="assets/thumbs/24-constellation.png" alt="" loading="lazy">Constellation</div>
-      <div class="belt-item"><img src="assets/thumbs/25-spiral-galaxy.png" alt="" loading="lazy">Spiral Galaxy</div>
-      <div class="belt-item"><img src="assets/thumbs/26-black-hole.png" alt="" loading="lazy">Black Hole</div>
-      <div class="belt-item"><img src="assets/thumbs/27-opal-star.png" alt="" loading="lazy">Opal Star</div>
-      <div class="belt-item"><img src="assets/thumbs/28-phase-moon.png" alt="" loading="lazy">Phase Moon</div>
-      <div class="belt-item"><img src="assets/thumbs/29-star-carousel.png" alt="" loading="lazy">Star Carousel</div>
-      <div class="belt-item"><img src="assets/thumbs/30-atom-star.png" alt="" loading="lazy">Atom Star</div>
+      <div class="belt-item"><img src="assets/thumbs/01-full-moon.webp" alt="" loading="lazy">Full Moon</div>
+      <div class="belt-item"><img src="assets/thumbs/02-golden-crescent.webp" alt="" loading="lazy">Golden Crescent</div>
+      <div class="belt-item"><img src="assets/thumbs/03-half-moon.webp" alt="" loading="lazy">Half Moon</div>
+      <div class="belt-item"><img src="assets/thumbs/04-harvest-moon.webp" alt="" loading="lazy">Harvest Moon</div>
+      <div class="belt-item"><img src="assets/thumbs/05-ringed-moon.webp" alt="" loading="lazy">Ringed Moon</div>
+      <div class="belt-item"><img src="assets/thumbs/06-ice-moon.webp" alt="" loading="lazy">Ice Moon</div>
+      <div class="belt-item"><img src="assets/thumbs/07-eclipse.webp" alt="" loading="lazy">Eclipse</div>
+      <div class="belt-item"><img src="assets/thumbs/08-lavender-moon.webp" alt="" loading="lazy">Lavender Moon</div>
+      <div class="belt-item"><img src="assets/thumbs/09-gold-star.webp" alt="" loading="lazy">Gold Star</div>
+      <div class="belt-item"><img src="assets/thumbs/10-puffy-star.webp" alt="" loading="lazy">Puffy Star</div>
+      <div class="belt-item"><img src="assets/thumbs/11-north-star.webp" alt="" loading="lazy">North Star</div>
+      <div class="belt-item"><img src="assets/thumbs/12-shooting-star.webp" alt="" loading="lazy">Shooting Star</div>
+      <div class="belt-item"><img src="assets/thumbs/13-compass-star.webp" alt="" loading="lazy">Compass Star</div>
+      <div class="belt-item"><img src="assets/thumbs/14-sun-star.webp" alt="" loading="lazy">Sun Star</div>
+      <div class="belt-item"><img src="assets/thumbs/15-binary-stars.webp" alt="" loading="lazy">Binary Stars</div>
+      <div class="belt-item"><img src="assets/thumbs/16-crystal-star.webp" alt="" loading="lazy">Crystal Star</div>
+      <div class="belt-item"><img src="assets/thumbs/17-nova-star.webp" alt="" loading="lazy">Nova Star</div>
+      <div class="belt-item"><img src="assets/thumbs/18-cheese-moon.webp" alt="" loading="lazy">Cheese Moon</div>
+      <div class="belt-item"><img src="assets/thumbs/19-lava-moon.webp" alt="" loading="lazy">Lava Moon</div>
+      <div class="belt-item"><img src="assets/thumbs/20-ocean-moon.webp" alt="" loading="lazy">Ocean Moon</div>
+      <div class="belt-item"><img src="assets/thumbs/21-comet.webp" alt="" loading="lazy">Comet</div>
+      <div class="belt-item"><img src="assets/thumbs/22-belt-moon.webp" alt="" loading="lazy">Belt Moon</div>
+      <div class="belt-item"><img src="assets/thumbs/23-pulsar.webp" alt="" loading="lazy">Pulsar</div>
+      <div class="belt-item"><img src="assets/thumbs/24-constellation.webp" alt="" loading="lazy">Constellation</div>
+      <div class="belt-item"><img src="assets/thumbs/25-spiral-galaxy.webp" alt="" loading="lazy">Spiral Galaxy</div>
+      <div class="belt-item"><img src="assets/thumbs/26-black-hole.webp" alt="" loading="lazy">Black Hole</div>
+      <div class="belt-item"><img src="assets/thumbs/27-opal-star.webp" alt="" loading="lazy">Opal Star</div>
+      <div class="belt-item"><img src="assets/thumbs/28-phase-moon.webp" alt="" loading="lazy">Phase Moon</div>
+      <div class="belt-item"><img src="assets/thumbs/29-star-carousel.webp" alt="" loading="lazy">Star Carousel</div>
+      <div class="belt-item"><img src="assets/thumbs/30-atom-star.webp" alt="" loading="lazy">Atom Star</div>
     </div>
   </div>
 
@@ -289,7 +293,7 @@
                 <div class="shield-blur"></div>
                 <span class="shield-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
                 <div class="shield-card">
-                  <img src="assets/moon-mark.png" alt="">
+                  <img loading="lazy" src="assets/moon-mark.webp" alt="">
                   <h4>Shielded.</h4>
                   <p>Not a minute banked. There's a fact in Bauble with your name on it.</p>
                 </div>
@@ -299,7 +303,7 @@
               <!-- 2 · the flight -->
               <div class="scene scene-2">
                 <canvas id="warp"></canvas>
-                <img class="flight-bubble" src="assets/sky/bubble-full-moon.svg" alt="">
+                <img loading="lazy" class="flight-bubble" src="assets/sky/bubble-full-moon.svg" alt="">
                 <div class="flight-hud">
                   <span class="tag">Focus &middot; Deep work</span>
                   <div class="flight-clock" id="flightClock">24:59</div>
@@ -338,16 +342,16 @@
               <!-- 4 · the sky -->
               <div class="scene scene-4">
                 <div class="mini-sky">
-                  <img class="bob" src="assets/thumbs/09-gold-star.png" alt="" style="left:12%;top:20%;width:58px;animation-delay:-1s">
-                  <img class="bob" src="assets/thumbs/05-ringed-moon.png" alt="" style="left:64%;top:16%;width:74px;animation-delay:-3s">
-                  <img class="bob" src="assets/thumbs/25-spiral-galaxy.png" alt="" style="left:8%;top:52%;width:70px;animation-delay:-2s">
-                  <img class="bob" src="assets/thumbs/14-sun-star.png" alt="" style="left:70%;top:52%;width:60px;animation-delay:-4s">
-                  <img class="bob" src="assets/thumbs/24-constellation.png" alt="" style="left:38%;top:62%;width:56px;animation-delay:-2.5s">
+                  <img loading="lazy" class="bob" src="assets/thumbs/09-gold-star.webp" alt="" style="left:12%;top:20%;width:58px;animation-delay:-1s">
+                  <img loading="lazy" class="bob" src="assets/thumbs/05-ringed-moon.webp" alt="" style="left:64%;top:16%;width:74px;animation-delay:-3s">
+                  <img loading="lazy" class="bob" src="assets/thumbs/25-spiral-galaxy.webp" alt="" style="left:8%;top:52%;width:70px;animation-delay:-2s">
+                  <img loading="lazy" class="bob" src="assets/thumbs/14-sun-star.webp" alt="" style="left:70%;top:52%;width:60px;animation-delay:-4s">
+                  <img loading="lazy" class="bob" src="assets/thumbs/24-constellation.webp" alt="" style="left:38%;top:62%;width:56px;animation-delay:-2.5s">
                 </div>
                 <span class="new-banner tag">New in your sky</span>
                 <div class="arrival">
                   <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="60" transform="rotate(-90 70 70)"/></svg>
-                  <img src="assets/thumbs/01-full-moon.png" alt="">
+                  <img loading="lazy" src="assets/thumbs/01-full-moon.webp" alt="">
                 </div>
                 <div class="observatory"><div class="beam"></div><div class="ground"></div><div class="dome"></div></div>
               </div>
@@ -358,28 +362,28 @@
 
       <div class="loop-steps">
         <article class="loop-step" data-step="1">
-          <span class="step-no"><img src="assets/icons/apps.png" alt="">01 &middot; Set your rules</span>
+          <span class="step-no"><img loading="lazy" src="assets/icons/apps.webp" alt="">01 &middot; Set your rules</span>
           <h3>Shield the apps that steal your evenings.</h3>
           <p>Each rule blocks its own set of apps — even websites in Safari — on its own days and hours. Start from a template like Work Time, Sleep Assistant or Doomscroll Detox, or build your own.</p>
           <p>Try a blocked app and the shield turns you away with a quirky note instead of the feed.</p>
           <div class="tags"><span class="chip">Apple Screen Time</span><span class="chip">Per-rule schedules</span><span class="chip">Pause for days off</span></div>
         </article>
         <article class="loop-step" data-step="2">
-          <span class="step-no"><img src="assets/icons/home.png" alt="">02 &middot; Fly a focus session</span>
+          <span class="step-no"><img loading="lazy" src="assets/icons/home.webp" alt="">02 &middot; Fly a focus session</span>
           <h3>Hit Start Focus, and fly.</h3>
           <p>Pick a planet from the glass bubble on Home, dial the clock, and go. The bubble swells over the screen, the stars stretch, and you fly toward it until the timer runs out.</p>
           <p>Every minute in flight pays a coin.</p>
           <div class="tags"><span class="chip gold">1 coin / minute</span><span class="chip">Blocks while you fly</span></div>
         </article>
         <article class="loop-step" data-step="3">
-          <span class="step-no"><img src="assets/icons/study.png" alt="">03 &middot; Learn to earn</span>
+          <span class="step-no"><img loading="lazy" src="assets/icons/study.webp" alt="">03 &middot; Learn to earn</span>
           <h3>One good question between you and the scroll.</h3>
           <p>Read a short, genuinely interesting fact and answer one question about it. Get it right and the card is stamped into your collection — and pays coins. Get it wrong: see why, then draw a fresh card.</p>
           <p>Coins buy screen time, a minute at a time, at the rate your difficulty sets.</p>
           <div class="tags"><span class="chip gold">+5 coins a right answer</span><span class="chip">No timer on reading</span></div>
         </article>
         <article class="loop-step" data-step="4">
-          <span class="step-no"><img src="assets/icons/sky.png" alt="">04 &middot; Grow your sky</span>
+          <span class="step-no"><img loading="lazy" src="assets/icons/sky.webp" alt="">04 &middot; Grow your sky</span>
           <h3>Finish the flight, and a moon finds its place.</h3>
           <p>When a session runs its full length, the planet you flew toward arrives in your night sky — the telescope charts a gold ring and it settles in. Two sessions with the same moon are two moons.</p>
           <p>End early and you still keep the coins, but you leave a lump of space rubble instead.</p>
@@ -401,19 +405,19 @@
     <div class="sky-field" id="skyField">
       <svg class="constellation" id="constellation" aria-hidden="true"></svg>
       <!-- data-anim: the animated piece, swapped in on screens that can carry it -->
-      <button class="piece" type="button" style="left:12%;top:24%;--s:118px;--bob:7s" data-anim="assets/sky/05-ringed-moon.svg"><span class="pf"><img src="assets/thumbs/05-ringed-moon.png" alt="" loading="lazy"></span><span class="label">Ringed Moon<small>Moon</small></span></button>
-      <button class="piece" type="button" style="left:29%;top:58%;--s:92px;--bob:6s;--bobd:-2s" data-anim="assets/sky/09-gold-star.svg"><span class="pf"><img src="assets/thumbs/09-gold-star.png" alt="" loading="lazy"></span><span class="label">Gold Star<small>Star</small></span></button>
-      <button class="piece" type="button" style="left:44%;top:22%;--s:150px;--bob:8s;--bobd:-1s" data-anim="assets/sky/20-ocean-moon.svg"><span class="pf"><img src="assets/thumbs/20-ocean-moon.png" alt="" loading="lazy"></span><span class="label">Ocean Moon<small>Moon &middot; the Earth</small></span></button>
-      <button class="piece" type="button" style="left:60%;top:62%;--s:126px;--bob:7.5s;--bobd:-4s" data-anim="assets/sky/25-spiral-galaxy.svg"><span class="pf"><img src="assets/thumbs/25-spiral-galaxy.png" alt="" loading="lazy"></span><span class="label">Spiral Galaxy<small>Deep sky</small></span></button>
-      <button class="piece" type="button" style="left:74%;top:26%;--s:104px;--bob:6.5s;--bobd:-3s" data-anim="assets/sky/14-sun-star.svg"><span class="pf"><img src="assets/thumbs/14-sun-star.png" alt="" loading="lazy"></span><span class="label">Sun Star<small>Star</small></span></button>
-      <button class="piece" type="button" style="left:89%;top:54%;--s:110px;--bob:8.5s;--bobd:-5s" data-anim="assets/sky/26-black-hole.svg"><span class="pf"><img src="assets/thumbs/26-black-hole.png" alt="" loading="lazy"></span><span class="label">Black Hole<small>Deep sky</small></span></button>
-      <button class="piece" type="button" style="left:6%;top:70%;--s:70px;--bob:6s;--bobd:-1.5s"><span class="pf"><img src="assets/thumbs/08-lavender-moon.png" alt="" loading="lazy"></span><span class="label">Lavender Moon<small>Moon</small></span></button>
-      <button class="piece" type="button" style="left:36%;top:84%;--s:64px;--bob:5.5s;--bobd:-2.5s"><span class="pf"><img src="assets/thumbs/21-comet.png" alt="" loading="lazy"></span><span class="label">Comet<small>Deep sky</small></span></button>
-      <button class="piece" type="button" style="left:23%;top:12%;--s:58px;--bob:6.2s;--bobd:-3.4s"><span class="pf"><img src="assets/thumbs/11-north-star.png" alt="" loading="lazy"></span><span class="label">North Star<small>Star</small></span></button>
-      <button class="piece" type="button" style="left:56%;top:40%;--s:62px;--bob:5.8s;--bobd:-0.6s"><span class="pf"><img src="assets/thumbs/30-atom-star.png" alt="" loading="lazy"></span><span class="label">Atom Star<small>Star</small></span></button>
-      <button class="piece" type="button" style="left:84%;top:84%;--s:66px;--bob:6.8s;--bobd:-2.2s"><span class="pf"><img src="assets/thumbs/29-star-carousel.png" alt="" loading="lazy"></span><span class="label">Star Carousel<small>Star</small></span></button>
-      <button class="piece" type="button" style="left:94%;top:16%;--s:60px;--bob:7.2s;--bobd:-4.2s"><span class="pf"><img src="assets/thumbs/17-nova-star.png" alt="" loading="lazy"></span><span class="label">Nova Star<small>Star</small></span></button>
-      <button class="piece rubble" type="button" style="left:70%;top:86%;--s:54px;--bob:9s;--bobd:-1s"><span class="pf"><img src="assets/sky/rubble-1.png" alt="" loading="lazy"></span><span class="label">Space rubble<small>A session ended early &middot; 10 coins to clear</small></span></button>
+      <button class="piece" type="button" style="left:12%;top:24%;--s:118px;--bob:7s" data-anim="assets/sky/05-ringed-moon.svg"><span class="pf"><img src="assets/thumbs/05-ringed-moon.webp" alt="" loading="lazy"></span><span class="label">Ringed Moon<small>Moon</small></span></button>
+      <button class="piece" type="button" style="left:29%;top:58%;--s:92px;--bob:6s;--bobd:-2s" data-anim="assets/sky/09-gold-star.svg"><span class="pf"><img src="assets/thumbs/09-gold-star.webp" alt="" loading="lazy"></span><span class="label">Gold Star<small>Star</small></span></button>
+      <button class="piece" type="button" style="left:44%;top:22%;--s:150px;--bob:8s;--bobd:-1s" data-anim="assets/sky/20-ocean-moon.svg"><span class="pf"><img src="assets/thumbs/20-ocean-moon.webp" alt="" loading="lazy"></span><span class="label">Ocean Moon<small>Moon &middot; the Earth</small></span></button>
+      <button class="piece" type="button" style="left:60%;top:62%;--s:126px;--bob:7.5s;--bobd:-4s" data-anim="assets/sky/25-spiral-galaxy.svg"><span class="pf"><img src="assets/thumbs/25-spiral-galaxy.webp" alt="" loading="lazy"></span><span class="label">Spiral Galaxy<small>Deep sky</small></span></button>
+      <button class="piece" type="button" style="left:74%;top:26%;--s:104px;--bob:6.5s;--bobd:-3s" data-anim="assets/sky/14-sun-star.svg"><span class="pf"><img src="assets/thumbs/14-sun-star.webp" alt="" loading="lazy"></span><span class="label">Sun Star<small>Star</small></span></button>
+      <button class="piece" type="button" style="left:89%;top:54%;--s:110px;--bob:8.5s;--bobd:-5s" data-anim="assets/sky/26-black-hole.svg"><span class="pf"><img src="assets/thumbs/26-black-hole.webp" alt="" loading="lazy"></span><span class="label">Black Hole<small>Deep sky</small></span></button>
+      <button class="piece" type="button" style="left:6%;top:70%;--s:70px;--bob:6s;--bobd:-1.5s"><span class="pf"><img src="assets/thumbs/08-lavender-moon.webp" alt="" loading="lazy"></span><span class="label">Lavender Moon<small>Moon</small></span></button>
+      <button class="piece" type="button" style="left:36%;top:84%;--s:64px;--bob:5.5s;--bobd:-2.5s"><span class="pf"><img src="assets/thumbs/21-comet.webp" alt="" loading="lazy"></span><span class="label">Comet<small>Deep sky</small></span></button>
+      <button class="piece" type="button" style="left:23%;top:12%;--s:58px;--bob:6.2s;--bobd:-3.4s"><span class="pf"><img src="assets/thumbs/11-north-star.webp" alt="" loading="lazy"></span><span class="label">North Star<small>Star</small></span></button>
+      <button class="piece" type="button" style="left:56%;top:40%;--s:62px;--bob:5.8s;--bobd:-0.6s"><span class="pf"><img src="assets/thumbs/30-atom-star.webp" alt="" loading="lazy"></span><span class="label">Atom Star<small>Star</small></span></button>
+      <button class="piece" type="button" style="left:84%;top:84%;--s:66px;--bob:6.8s;--bobd:-2.2s"><span class="pf"><img src="assets/thumbs/29-star-carousel.webp" alt="" loading="lazy"></span><span class="label">Star Carousel<small>Star</small></span></button>
+      <button class="piece" type="button" style="left:94%;top:16%;--s:60px;--bob:7.2s;--bobd:-4.2s"><span class="pf"><img src="assets/thumbs/17-nova-star.webp" alt="" loading="lazy"></span><span class="label">Nova Star<small>Star</small></span></button>
+      <button class="piece rubble" type="button" style="left:70%;top:86%;--s:54px;--bob:9s;--bobd:-1s"><span class="pf"><img src="assets/sky/rubble-1.webp" alt="" loading="lazy"></span><span class="label">Space rubble<small>A session ended early &middot; 10 coins to clear</small></span></button>
     </div>
     <div class="sky-observatory" aria-hidden="true"><div class="beam"></div><div class="hill"></div><div class="dome"></div></div>
     <div class="sky-stats">
@@ -436,7 +440,7 @@
       <div class="bento">
         <article class="spot cell c-coins" data-reveal>
           <div class="coin-rain" id="coinRain" aria-hidden="true"></div>
-          <img class="ic" src="assets/icons/collection.png" alt="">
+          <img loading="lazy" class="ic" src="assets/icons/collection.webp" alt="">
           <span class="tag">The coin ledger</span>
           <h3>Earn it by focusing and learning. Spend it on minutes — or on the sky.</h3>
           <p>A right answer, a finished flashcard session and every minute of focus all pay into one balance. Spend it on screen time, a minute at a time, or on new pieces from the shop.</p>
@@ -457,7 +461,7 @@
         </article>
 
         <article class="spot cell c-diff" data-reveal>
-          <img class="ic" src="assets/icons/stats.png" alt="">
+          <img loading="lazy" class="ic" src="assets/icons/stats.webp" alt="">
           <h3>Pick your difficulty</h3>
           <p>How many coins a minute of screen time costs. Raising it is free; lowering it costs you.</p>
           <div class="diff-meter" id="diffMeter">
@@ -466,7 +470,7 @@
         </article>
 
         <article class="spot cell c-stargaze" data-reveal>
-          <img class="ic" src="assets/icons/scroll.png" alt="">
+          <img loading="lazy" class="ic" src="assets/icons/scroll.webp" alt="">
           <h3>Stargazing</h3>
           <p>A bought scroll window is the night sky seen from flat on your back in tall grass — with every piece you've found wheeling slowly overhead.</p>
           <i class="firefly" style="left:18%;bottom:30px;--d:7s;--x:30px;--y:-40px"></i>
@@ -481,10 +485,10 @@
           <p>Your streak is simply days in a row you opened Bauble — nothing to grind. Your first five days each carry a reward.</p>
           <div class="streak-days">
             <div><small>Day 1</small><b>+20</b><i class="coin"></i></div>
-            <div class="gift"><small>Day 2</small><img src="assets/thumbs/20-ocean-moon.png" alt="The Ocean Moon"></div>
+            <div class="gift"><small>Day 2</small><img loading="lazy" src="assets/thumbs/20-ocean-moon.webp" alt="The Ocean Moon"></div>
             <div><small>Day 3</small><b>+30</b><i class="coin"></i></div>
             <div><small>Day 4</small><b>+40</b><i class="coin"></i></div>
-            <div class="gift"><small>Day 5</small><img src="assets/thumbs/14-sun-star.png" alt="The Sun Star"></div>
+            <div class="gift"><small>Day 5</small><img loading="lazy" src="assets/thumbs/14-sun-star.webp" alt="The Sun Star"></div>
           </div>
         </article>
 
@@ -493,26 +497,26 @@
           <h3>Long flights grow grander planets.</h3>
           <p>Fifteen pieces build up with the length of the session that earned them — an hour or more, then two.</p>
           <div class="tier-row">
-            <figure><img src="assets/sky/ocean-t1.png" alt="" width="70" height="70" loading="lazy"><figcaption>Under 60 min</figcaption></figure>
-            <figure><img src="assets/sky/ocean-t2.png" alt="" width="96" height="96" loading="lazy"><figcaption>60+ min</figcaption></figure>
-            <figure><img src="assets/sky/ocean-t3.png" alt="" width="124" height="124" loading="lazy"><figcaption>120+ min</figcaption></figure>
+            <figure><img src="assets/sky/ocean-t1.webp" alt="" width="70" height="70" loading="lazy"><figcaption>Under 60 min</figcaption></figure>
+            <figure><img src="assets/sky/ocean-t2.webp" alt="" width="96" height="96" loading="lazy"><figcaption>60+ min</figcaption></figure>
+            <figure><img src="assets/sky/ocean-t3.webp" alt="" width="124" height="124" loading="lazy"><figcaption>120+ min</figcaption></figure>
           </div>
         </article>
 
         <article class="spot cell c-desk" data-reveal>
-          <img class="ic" src="assets/icons/deskcheck.png" alt="">
+          <img loading="lazy" class="ic" src="assets/icons/deskcheck.webp" alt="">
           <h3>Desk check</h3>
           <p>Point the camera at your desk. A confirmed desk pays coins — and a miss just asks for another shot. It never scolds.</p>
         </article>
 
         <article class="spot cell c-private" data-reveal>
-          <img class="ic" src="assets/icons/profile.png" alt="">
+          <img loading="lazy" class="ic" src="assets/icons/profile.webp" alt="">
           <h3>Offline-first &amp; private</h3>
           <p>The block-and-quiz loop works in airplane mode. Your Screen Time data never leaves your device — we couldn't read it if we wanted to.</p>
         </article>
 
         <article class="spot cell c-sync" data-reveal>
-          <img class="ic" src="assets/icons/collection.png" alt="">
+          <img loading="lazy" class="ic" src="assets/icons/collection.webp" alt="">
           <h3>Your collection, kept</h3>
           <p>Every fact you collect becomes a numbered card, filed by pack. Sign in with Apple to back it up across devices.</p>
         </article>
@@ -589,10 +593,10 @@
         <h2 class="h2 split-words">Your Anki decks, <em>launched</em> straight into your collection.</h2>
         <p>Years of carefully built decks shouldn't live in a separate app from your screen-time goals. Import any <strong>.apkg file</strong> and Bauble turns it into flashcard decks you can study — or put between yourself and your distractions.</p>
         <ul class="anki-list">
-          <li><img class="li-icon" src="assets/icons/sky.png" alt=""><span><strong>Full .apkg import</strong> — decks, subdecks, notes and media, parsed from the file you export out of Anki.</span></li>
-          <li><img class="li-icon" src="assets/icons/sky.png" alt=""><span><strong>Cloze deletions supported</strong> — your <code>{{c1::…}}</code> cards render as proper fill-in-the-blank prompts.</span></li>
-          <li><img class="li-icon" src="assets/icons/sky.png" alt=""><span><strong>Study by tag</strong> — filter by Anki's hierarchical tags and review just the slice you need.</span></li>
-          <li><img class="li-icon" src="assets/icons/sky.png" alt=""><span><strong>100% on-device</strong> — imported decks are processed and stored on your iPhone and never uploaded anywhere.</span></li>
+          <li><img loading="lazy" class="li-icon" src="assets/icons/sky.webp" alt=""><span><strong>Full .apkg import</strong> — decks, subdecks, notes and media, parsed from the file you export out of Anki.</span></li>
+          <li><img loading="lazy" class="li-icon" src="assets/icons/sky.webp" alt=""><span><strong>Cloze deletions supported</strong> — your <code>{{c1::…}}</code> cards render as proper fill-in-the-blank prompts.</span></li>
+          <li><img loading="lazy" class="li-icon" src="assets/icons/sky.webp" alt=""><span><strong>Study by tag</strong> — filter by Anki's hierarchical tags and review just the slice you need.</span></li>
+          <li><img loading="lazy" class="li-icon" src="assets/icons/sky.webp" alt=""><span><strong>100% on-device</strong> — imported decks are processed and stored on your iPhone and never uploaded anywhere.</span></li>
         </ul>
       </div>
     </div>
@@ -608,7 +612,7 @@
       </div>
       <div class="packs-grid">
         <article class="spot pack-card tilt" data-reveal>
-          <div class="pack-cover"><img src="assets/pack-psych-soc.jpg" alt="MCAT Psych/Soc pack cover: an atom with three orbits on a starry sky" loading="lazy"></div>
+          <div class="pack-cover"><img src="assets/pack-psych-soc.webp" alt="MCAT Psych/Soc pack cover: an atom with three orbits on a starry sky" loading="lazy"></div>
           <div class="pack-body">
             <span class="tag">401 cards</span>
             <h3>MCAT Psych/Soc</h3>
@@ -616,7 +620,7 @@
           </div>
         </article>
         <article class="spot pack-card tilt" data-reveal>
-          <div class="pack-cover"><img src="assets/pack-finance.jpg" alt="Personal Finance pack cover art" loading="lazy"></div>
+          <div class="pack-cover"><img src="assets/pack-finance.webp" alt="Personal Finance pack cover art" loading="lazy"></div>
           <div class="pack-body">
             <span class="tag">164 cards</span>
             <h3>Personal Finance</h3>
@@ -624,7 +628,7 @@
           </div>
         </article>
         <article class="spot pack-card tilt" data-reveal>
-          <div class="pack-cover"><img src="assets/pack-fun-facts.jpg" alt="Fun Facts pack cover art" loading="lazy"></div>
+          <div class="pack-cover"><img src="assets/pack-fun-facts.webp" alt="Fun Facts pack cover art" loading="lazy"></div>
           <div class="pack-body">
             <span class="tag">113 cards</span>
             <h3>Fun Facts</h3>
@@ -632,7 +636,7 @@
           </div>
         </article>
         <article class="spot pack-card tilt" data-reveal>
-          <div class="pack-cover"><img src="assets/pack-geometry.jpg" alt="Geometry pack cover art" loading="lazy"></div>
+          <div class="pack-cover"><img src="assets/pack-geometry.webp" alt="Geometry pack cover art" loading="lazy"></div>
           <div class="pack-body">
             <span class="tag">Starter pack</span>
             <h3>Geometry</h3>
@@ -733,11 +737,11 @@
       <p data-reveal>Bauble is on the App Store for iPhone and Mac. Start your 3-day free trial — the Full Moon is already waiting in its bubble.</p>
       <div class="closing-ctas" data-reveal>
         <a class="btn-badge magnetic" href="https://apps.apple.com/us/app/bauble-screentime-flashcards/id6789819513">
-          <img src="assets/app-store-badge.svg" alt="Download Bauble on the App Store" width="156" height="52">
+          <img loading="lazy" src="assets/app-store-badge.svg" alt="Download Bauble on the App Store" width="156" height="52">
         </a>
       </div>
     </div>
-    <div class="moonrise" aria-hidden="true"><img id="moonrise" src="assets/sky/01-full-moon.svg" alt="" loading="lazy"></div>
+    <div class="moonrise" aria-hidden="true"><span id="moonrise"><img src="assets/sky/01-full-moon.svg" alt="" loading="lazy"></span></div>
   </section>
 
   </main>
@@ -746,7 +750,7 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-brand">
-        <img src="assets/moon-mark.png" alt="">
+        <img loading="lazy" src="assets/moon-mark.webp" alt="">
         <span>Bauble</span>
       </div>
       <div class="footer-links">
@@ -762,11 +766,5 @@
   </footer>
   </div>
 
-  <script src="assets/vendor/gsap.min.js" defer></script>
-  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="assets/vendor/SplitText.min.js" defer></script>
-  <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="site.js" defer></script>
-  <script src="in-app-browser.js" defer></script>
 </body>
 </html>
